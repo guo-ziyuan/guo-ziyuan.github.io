@@ -101,6 +101,14 @@ a.source-note, .text-link, .header-link, .hoq-toolbar > a, .sources-list a {
   min-height: 65px;
 }
 .project-brand { font-weight: 660; letter-spacing: -.02em; }
+.project-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1.5rem; }
+.project-links [aria-current] { color: var(--accent); text-decoration-color: currentColor; font-weight: 650; }
+@media (max-width: 27rem) {
+  .project-header { gap: .6rem; }
+  .project-header .project-brand { white-space: nowrap; }
+  .project-links { gap: .4rem .85rem; }
+  .project-links a { font-size: .8125rem; }
+}
 
 .hero {
   position: relative;
