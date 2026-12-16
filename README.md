@@ -1,4 +1,4 @@
-# Ziyuan Guo — iPONG Play design portfolio
+# Ziyuan Guo — Project portfolio
 
 Static, accessible portfolio for GitHub Pages. Open `index.html` through an HTTP server; interactive charts load aggregate data from `assets/data.json`.
 
@@ -8,7 +8,7 @@ Static, accessible portfolio for GitHub Pages. Open `index.html` through an HTTP
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-The main story covers customer research, persona, before/after system models, concept generation and selection, prototypes, feedback, beta CAD and future work. `hoq.html` contains the complete 26 × 33 relationship matrix, correlation roof, proposed targets, protocols, benchmarks and evidence traceability.
+The homepage links to the iPONG Play redesign (`ipong.html`) and the interactive 2024 US Open analysis (`us-open.html`). The iPONG case study covers customer research, persona, before/after system models, concept generation and selection, prototypes, feedback, beta CAD and future work. `hoq.html` contains the complete 26 × 33 relationship matrix, correlation roof, proposed targets, protocols, benchmarks and evidence traceability.
 
 ## Content conventions
 

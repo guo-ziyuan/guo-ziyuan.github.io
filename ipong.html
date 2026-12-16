@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ziyuan Guo’s iPONG Play redesign adds gesture control and a motorized turntable to a table tennis launcher.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="iPONG Play Redesign | Ziyuan Guo">
+  <meta property="og:image" content="https://guo-ziyuan.github.io/assets/ipong-hero-poster.webp">
+  <link rel="canonical" href="https://guo-ziyuan.github.io/ipong.html">
+  <title>iPONG Play Redesign | Ziyuan Guo</title>
+  <link rel="icon" href="assets/favicon.svg?v=orange" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=hero-full-bleed">
+  <script src="app.js?v=hero-video" defer></script>
+</head>
+<body class="portfolio-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header case-header">
+  <div class="wrap project-header">
+    <a class="project-brand" href="./">Ziyuan Guo</a>
+    <nav class="project-links" aria-label="Projects">
+      <a class="header-link" href="hoq.html">House of Quality</a>
+      <a class="header-link" href="us-open.html">US Open 2024</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="project-title">
+    <video class="hero-media" id="hero-video" src="assets/ipong-hero.mp4?v=original" poster="assets/ipong-hero-poster.webp" width="754" height="424" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <button class="hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Play background video" hidden>
+      <span aria-hidden="true">▶</span>
+    </button>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">UT Austin · Product Design, Development and Prototyping · Fall 2026</p>
+      <h1 id="project-title">iPONG Play <span>Redesign</span></h1>
+      <p class="hero-intro">Start, pause, and aim a table tennis launcher from across the table.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#demo">Watch the demo <span aria-hidden="true">▶</span></a>
+        <a class="text-link" href="#mission">See before and after</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="project-layout wrap">
+    <aside class="project-sidebar">
+      <details class="section-index" open>
+        <summary>On this page <span class="section-index-current" aria-hidden="true">Mission &amp; comparison</span></summary>
+        <nav aria-label="On this page">
+          <p class="section-index-title" aria-hidden="true">On this page</p>
+          <ul>
+            <li><a href="#mission" aria-current="location">Mission &amp; comparison</a></li>
+            <li><a href="#research">Customer research</a></li>
+            <li><a href="#system">System models</a></li>
+            <li><a href="#engineering">House of Quality</a></li>
+            <li><a href="#ideation">Idea generation</a></li>
+            <li><a href="#concepts">Concept selection</a></li>
+            <li><a href="#prototype">Prototyping</a></li>
+            <li><a href="#circuit">Circuit architecture</a></li>
+            <li><a href="#demo">Demo video</a></li>
+            <li><a href="#feedback">User feedback</a></li>
+            <li><a href="#next">Beta CAD &amp; next steps</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+
+    <div class="project-content">
+      <section class="section" id="mission">
+        <div class="section-heading">
+          <h2>Before &amp; after</h2>
+          <p>Make solo practice easier for beginners by keeping the original launcher and moving its controls to the player.</p>
+        </div>
+        <details class="disclosure mission-statement" id="mission-statement">
+          <summary>Mission statement</summary>
+          <div class="details-body">
+            <p class="source-note">Initial project brief, before customer research and prototyping.</p>
+            <dl class="mission-fields">
+              <div>
+                <dt>Product description</dt>
+                <dd>A compact iPONG Play redesign for faster, more repeatable trajectory adjustment. The stretch goal is a vision-guided lateral catcher that returns balls to the existing hopper.</dd>
+              </div>
+              <div>
+                <dt>Key goals</dt>
+                <dd>Make affordable solo practice more useful, preserve portability and simple operation, and reduce interruptions from repositioning and ball collection.</dd>
+              </div>
+              <div>
+                <dt>Primary market and lead users</dt>
+                <dd>Recreational and beginner players practicing alone at home, on campus, or at recreation centers. Lead users include frequent solo players and owners of entry-level launchers.</dd>
+              </div>
+              <div>
+                <dt>Secondary markets</dt>
+                <dd>Clubs, university recreation programs, beginner coaches, families, schools, and community centers.</dd>
+              </div>
+              <div>
+                <dt>Assumptions</dt>
+                <dd>Use standard 40 mm balls and a regulation table. Keep the existing feeder and launcher, and mount trajectory adjustments externally. The stretch concept assumes a gravity return and a small set of lateral capture zones.</dd>
+              </div>
+              <div>
+                <dt>Stakeholders</dt>
+                <dd>Recreational players, coaches, clubs and facilities, the manufacturer, the designer, and test users.</dd>
+              </div>
+              <div>
+                <dt>Design opportunities</dt>
+                <dd>Explore indexed angles, locking, quick adjustment, and removable mounting. For the catcher, explore a foldable net and funnel on a low motorized base.</dd>
+              </div>
+              <div>
+                <dt>Scope limits</dt>
+                <dd>Focus on trajectory adjustment. Advanced spin and drill programming are outside the core scope. The stretch catcher would cover a limited range of returns along the table, with commercial reliability and free-roaming navigation beyond the brief.</dd>
+              </div>
+              <div>
+                <dt>State of the art</dt>
+                <dd>The Play is the entry-level baseline. The Trainer and V300 add shooting adjustments, and a separate catch net collects returns for manual refill.</dd>
+              </div>
+            </dl>
+            <p class="source-note">JOOLA reference products · <a href="https://joola.com/products/ipong-play-table-tennis-training-robot-with-abs-balls">Play</a> · <a href="https://joola.com/products/ipong-trainer-table-tennis-training-robot-with-abs-balls">Trainer</a> · <a href="https://joola.com/products/ipong-v300-table-tennis-training-robot">V300</a> · <a href="https://joola.com/products/carbon-fiber-table-tennis-ball-catch-net">Catch net</a></p>
+          </div>
+        </details>
+        <div class="comparison-pair">
+          <figure class="comparison-card">
+            <img class="original-photo" src="assets/original-product.webp" width="1455" height="1046" alt="Original JOOLA iPONG Play with a close-up of its power switch and a stated feed rate of 30 balls per minute" loading="lazy" decoding="async">
+            <figcaption>
+              <h3>Original iPONG Play</h3>
+              <ul class="feature-list"><li>On-device switch</li><li>Reposition by hand</li><li>Fixed aim during play</li></ul>
+              <a class="source-note" href="https://joola.com/products/ipong-play-table-tennis-training-robot-with-abs-balls">Product photo and specifications by JOOLA</a>
+            </figcaption>
+          </figure>
+          <figure class="comparison-card improved">
+            <img src="assets/setup.webp" width="1073" height="1006" alt="The same launcher on a motorized base, connected to a webcam and laptop" loading="lazy" decoding="async">
+            <figcaption>
+              <h3>Redesigned prototype</h3>
+              <ul class="feature-list"><li>Gesture start and pause</li><li>Motorized turntable</li><li>Three presets + random aim</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="research">
+        <div class="section-heading"><h2>Customer research</h2></div>
+        <div class="evidence-strip">
+          <div><strong>5</strong><span>observed practice sessions</span></div>
+          <div><strong>30</strong><span>survey responses</span></div>
+          <div><strong>28</strong><span>customer needs with sources</span></div>
+        </div>
+        <div class="research-grid">
+          <div class="chart-panel">
+            <div class="panel-head"><h3 id="survey-title">What people rated highly</h3><p id="survey-subtitle">Rated “very” or “extremely” important · n = 30 per need</p></div>
+            <div class="segmented" role="group" aria-label="Survey question"><button class="active" data-survey="high" aria-pressed="true">Importance ratings</button><button data-survey="top" aria-pressed="false">Top-three choices</button></div>
+            <div id="survey-chart" class="bar-chart" aria-live="polite"></div>
+            <button id="survey-expand" class="text-button" aria-expanded="false">Show all 16 needs</button>
+            <p class="source-note" id="survey-note">Bar length represents respondents out of 30.</p>
+          </div>
+          <div class="research-snapshots">
+            <article><strong>4 of 5</strong><p>sessions surfaced a need to start when ready</p><a href="#traceability" class="source-note">Observation and interview sources</a></article>
+            <article><strong>17 of 30</strong><p>survey respondents chose a budget below $50</p></article>
+            <article><strong>9 of 30 each</strong><p>put collection time or portability in their top three</p></article>
+          </div>
+        </div>
+        <div class="persona">
+          <div><p class="eyebrow">Persona · P05</p><h3>Avery</h3><p>Beginner looking for short practice sessions near the lab.</p></div>
+          <div>
+            <blockquote>“At least I felt like oh I can play I can hold the paddle and I can hit a ball.”<cite>P05 interview, 10:31</cite></blockquote>
+            <div class="journey" aria-label="Avery’s intended practice routine">
+              <div><strong>Practice briefly</strong><span>About 15 minutes</span></div>
+              <div><strong>Find a rhythm</strong><span>Repeat and count returns</span></div>
+              <div><strong>Vary placement</strong><span>Progress to a harder drill</span></div>
+            </div>
+          </div>
+        </div>
+        <details class="disclosure">
+          <summary>Research methods and sample</summary>
+          <div class="details-body">
+            <p>Contextual Needs Analysis (CNA) covered 32 context factors across five observed sessions. Voice of Customer (VoC) records preserved 31 excerpts and distinguished live observations from follow-up comments.</p>
+            <p>All 30 survey responses passed the attention check. Twenty-two respondents were beginners or casual players. No respondent reported prior iPONG Play use. Avery is a fictional name for a persona based on P05’s reported intentions.</p>
+            <p class="source-note">October 2026 · Findings and Persona, Green’s CNA, VoC Packet, and survey Q4, Q6, Q7, and Q10.</p>
+          </div>
+        </details>
+        <details class="disclosure" id="traceability">
+          <summary>Trace observations to design decisions</summary>
+          <div class="details-body trace-grid">
+            <article><h3>CN09 · Ready/start</h3><span class="source-note">P01 live 00:50 · P03 live 04:21 · P04 live 01:17 · P02 interview 21:12</span><strong>Start from the playing position</strong></article>
+            <article><h3>CN10 · Pause/resume</h3><span class="source-note">P01 live 06:59 · P02 interview 21:12 · P03 interview 12:41</span><strong>Switch the delivery motor by gesture</strong></article>
+            <article><h3>CN02 / CN07 · Placement</h3><span class="source-note">P02 08:32/11:50 · P04 06:22/19:16 · P05 14:16/20:13</span><strong>Rotate the original launcher</strong></article>
+            <article><h3>CN12 · Ball recovery</h3><span class="source-note">P01 14:44 · P02 13:40 · P03 16:35 · P04 09:39 · P05 15:28</span><strong>Retained for future work</strong></article>
+          </div>
+        </details>
+      </section>
+
+      <section class="section system-section" id="system">
+        <div class="section-heading"><h2>System models</h2></div>
+        <div class="model-panel">
+          <div class="segmented" role="group" aria-label="System version"><button class="active" data-system="before" aria-pressed="true">Before redesign</button><button data-system="after" aria-pressed="false">After redesign</button></div>
+          <div class="system-topline"><h3 id="system-title">Original iPONG Play</h3><p id="system-description">Local switch · Fixed aim</p></div>
+          <h4 class="model-label">Black box model</h4><div id="black-box" aria-live="polite"></div>
+          <h4 class="model-label">Functional model</h4><div id="functional-model"></div>
+          <p class="source-note">The redesigned boundary includes the camera, laptop, Arduino, relay, servo, and platform. Ball retrieval remains outside.</p>
+        </div>
+      </section>
+
+      <section class="section" id="engineering">
+        <div class="section-heading"><h2>House of Quality</h2></div>
+        <div class="hoq-summary">
+          <div class="hoq-preview" id="hoq-preview" aria-label="Overview of the 26 by 33 House of Quality relationship matrix"></div>
+          <div class="hoq-explanation">
+            <h3>Proposed targets</h3>
+            <div class="requirement-example"><span>ER09 · Ready/start</span><strong>0 early releases / 20 starts</strong></div>
+            <div class="requirement-example"><span>ER10 · Pause/resume</span><strong>≥ 3 m control reach</strong></div>
+            <div class="requirement-example"><span>ER02 / ER07 · Aiming</span><strong>≥ 80 cm span + 3 landing zones</strong></div>
+            <a class="button primary" href="hoq.html">Explore the full matrix</a>
+          </div>
+        </div>
+        <p class="source-note">Survey-based CN weights are displayed to one decimal. The full matrix retains source values, priorities, and the evidence for each need.</p>
+      </section>
+
+      <section class="section" id="ideation">
+        <div class="section-heading"><h2>Idea generation</h2></div>
+        <div class="method-row"><div><strong>60</strong><span>Brainstorm ideas</span></div><div><strong>C-sketch</strong><span>Collaborative sketching</span></div><div><strong>10</strong><span>Analogies</span></div><div><strong>9</strong><span>TRIZ ideas</span></div></div>
+        <details class="disclosure" id="idea-methods">
+          <summary>Explore the four idea-generation methods</summary>
+          <div class="details-body idea-methods">
+            <article>
+              <h3>Brainstorming</h3>
+              <p>The mind map groups 60 ideas by function, including ready and pause controls, aiming, launch speed, feed cadence, and recovery.</p>
+              <figure class="evidence-figure">
+                <a href="assets/brainstorm-map.pdf"><img src="assets/brainstorm-map.webp" width="2400" height="1696" alt="Overview of the brainstorming map, showing branches from product functions to numbered mechanism ideas" loading="lazy" decoding="async"></a>
+                <figcaption><a class="source-note" href="assets/brainstorm-map.pdf">Full brainstorming map and branch descriptions (PDF)</a></figcaption>
+              </figure>
+            </article>
+            <article>
+              <h3>C-sketch</h3>
+              <p>The 5–3–4 session developed ideas such as the motorized swivel base, a three-way feed gate, remote start and pause, and hopper-mounted collection.</p>
+              <details class="disclosure">
+                <summary>View the five original hand-drawn C-sketch sheets</summary>
+                <div class="details-body evidence-gallery">
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-1.webp">
+                      <img src="assets/c-sketch-1.webp" width="1900" height="1486" alt="Hand drawings of a hopper-top catching net, a three-way feed flap and an adjustable spring" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Three-way feed, spring adjustment, and a hopper-top net</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-2.webp">
+                      <img src="assets/c-sketch-2.webp" width="1900" height="1473" alt="Hand drawings and notes on a motorized swivel base, camera commands and a net with a funnel" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Swivel base, camera control, and a funnel net</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-3.webp">
+                      <img src="assets/c-sketch-3.webp" width="1900" height="1469" alt="Hand drawings of a palm-sized remote, a removable hopper and two flywheels" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Palm remote, removable hopper, and a twin-wheel alternative</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-4.webp">
+                      <img src="assets/c-sketch-4.webp" width="1484" height="1900" alt="Hand drawing of a table and launcher, with notes on camera-guided targeting and collection" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Camera-guided placement and a larger collection bin</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-5.webp">
+                      <img src="assets/c-sketch-5.webp" width="1900" height="1476" alt="Hand drawings of a multifunction remote, a stabilizing pad and a catching net over a spiral feed" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Multifunction remote, stabilizing pad, and return net</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </article>
+            <article>
+              <h3>Design by analogy</h3>
+              <ul class="method-examples">
+                <li><strong>Near domain</strong> A tennis launcher separates setup from player-authorized start.</li>
+                <li><strong>Distant domain</strong> A windshield wiper suggests a bounded sweep and a parked position for a moving guide.</li>
+              </ul>
+              <a class="source-note" href="assets/design-by-analogy.pdf">All five near-domain and five distant-domain ideas (PDF)</a>
+            </article>
+            <article>
+              <h3>TRIZ</h3>
+              <ul class="method-examples">
+                <li><strong>Control reach vs. cost</strong> Try a simple infrared remote.</li>
+                <li><strong>Placement variation vs. cost</strong> Move a light outlet guide while the body stays fixed.</li>
+                <li><strong>Recovery time vs. packed size</strong> Combine the pickup container and hopper.</li>
+              </ul>
+              <a class="source-note" href="assets/triz-workups.pdf">Three contradiction workups and nine ideas (PDF)</a>
+            </article>
+          </div>
+        </details>
+        <details class="disclosure" id="full-concepts">
+          <summary>View all five full-system concept sketches</summary>
+          <div class="details-body">
+            <p class="source-note">The 28 shortlisted ideas informed five system concepts. These AI-assisted sketch-style redraws show each concept’s controls, ball feed, aiming, speed adjustment, and recovery. Select a sheet to open it at full size.</p>
+            <div class="evidence-gallery">
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-1.webp">
+                  <img src="assets/system-concept-1.webp" width="1536" height="1024" alt="Complete rotating-cradle system with infrared remote, spring cutaway, and collection bag below the table" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Remote-controlled rotating cradle</h3><p>An infrared remote starts and pauses delivery. The entire launcher turns on a powered cradle.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-2.webp">
+                  <img src="assets/system-concept-2.webp" width="1536" height="1024" alt="Fixed launcher with a pivoting outlet guide, shared-drive linkage, spring adjustment, and refill bag" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Oscillating outlet guide</h3><p>A linkage sweeps the outlet guide while the launcher and hopper stay fixed.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-3.webp">
+                  <img src="assets/system-concept-3.webp" width="1536" height="1024" alt="Fixed hopper feeding an internal rotating spring launcher through a transfer pocket, with collection and docking views" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Single rotating launch module</h3><p>A fixed spiral chute feeds one rotating launch assembly through a new transfer pocket.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-4.webp">
+                  <img src="assets/system-concept-4.webp" width="1536" height="1024" alt="Three-direction launcher with a spiral hopper, routing gate, three fixed spring strikers, and recovery net" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Three-direction spring launcher</h3><p>A motorized feed gate routes each ball to one of three fixed spring strikers.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-5.webp">
+                  <img src="assets/system-concept-5.webp" width="1536" height="1024" alt="Gesture-operated trainer with interchangeable aim inserts, spring-energy options, and a detachable pickup hopper" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Gesture-operated modular trainer</h3><p>A ready gesture starts the drill. Interchangeable outlet inserts set aim between sets.</p></figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" id="concepts">
+        <div class="section-heading"><h2>Concept selection</h2></div>
+        <div class="selection-summary">
+          <div><h3>IR remote ranked first.</h3><p>The retrospective matrix favored IR control. The prototype pairs gestures with the rotating base. An IR remote is the next control comparison.</p></div>
+          <div id="selection-chart" class="bar-chart"></div>
+        </div>
+        <details class="disclosure">
+          <summary>Scored alternatives, decision matrix, and Pugh chart</summary>
+          <div class="details-body">
+            <div class="concept-gallery">
+              <figure><img src="assets/concept-1.webp" alt="Detail of a gesture interface" loading="lazy"><figcaption><h3>Gesture control</h3><span>Built</span></figcaption></figure>
+              <figure><img src="assets/concept-2.webp" alt="Detail of an external rotating platform" loading="lazy"><figcaption><h3>Rotating base</h3><span>Built</span></figcaption></figure>
+              <figure><img src="assets/concept-3.webp" alt="Detail of an infrared remote" loading="lazy"><figcaption><h3>IR remote</h3><span>Comparison candidate</span></figcaption></figure>
+              <figure><img src="assets/concept-4.webp" alt="Detail of an adjustable spring draw" loading="lazy"><figcaption><h3>Variable spring draw</h3><span>On hold</span></figcaption></figure>
+              <figure><img src="assets/concept-5.webp" alt="Detail of an auxiliary spring" loading="lazy"><figcaption><h3>Auxiliary spring</h3><span>On hold</span></figcaption></figure>
+            </div>
+            <p>The weighted matrix uses 12 designer-assigned criteria and 1–5 ratings relative to the original. The Pugh chart shows the same judgments as +, 0, and −.</p>
+            <div class="segmented" role="group" aria-label="Selection method"><button class="active" data-selection="weighted" aria-pressed="true">Weighted matrix</button><button data-selection="pugh" aria-pressed="false">Pugh chart</button></div>
+            <div class="table-scroll" tabindex="0" aria-label="Concept selection matrix, scroll horizontally"><table id="selection-matrix"></table></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" id="prototype">
+        <div class="section-heading"><h2>Prototype build</h2></div>
+        <div class="build-gallery">
+          <figure><img src="assets/early-base.webp" alt="Laser-cut plate with preliminary printed bearing supports" loading="lazy"><figcaption><h3>Preliminary fit</h3><p>Laser-cut plate and printed supports</p></figcaption></figure>
+          <figure><img src="assets/roller-base.webp" alt="Three bearing rollers and a central servo on a circular plate" loading="lazy"><figcaption><h3>Three-roller base</h3><p>Bearings carry the upper plate</p></figcaption></figure>
+          <figure><img src="assets/electronics.webp" alt="Arduino connected to the assembled rotating platform" loading="lazy"><figcaption><h3>Integrated controls</h3><p>Relay switches delivery and servo turns the platform</p></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section" id="circuit">
+        <div class="section-heading"><h2>Circuit architecture</h2></div>
+        <figure class="circuit">
+          <div class="circuit-key" aria-label="Connection types"><span>Control / data</span><span>Power / switch loop</span><span>Common ground</span></div>
+          <div class="circuit-input">
+            <div class="circuit-node"><strong>Webcam</strong><span>Captures gestures</span></div>
+            <span class="wire">USB video</span>
+            <div class="circuit-node"><strong>Laptop</strong><span>MediaPipe gesture recognition</span></div>
+            <span class="wire">USB serial + power</span>
+            <div class="circuit-node controller"><strong>Arduino Uno</strong><span>Routes commands</span></div>
+          </div>
+          <div class="circuit-branches">
+            <div class="circuit-branch">
+              <div class="circuit-pin"><strong>D7</strong><span>Digital control</span></div>
+              <div class="circuit-node"><strong>Relay module</strong><span>Arduino 5 V / GND</span></div>
+              <span class="wire power-wire">Original switch contacts</span>
+              <div class="circuit-node"><strong>iPONG motor</strong><span>Original 4 × AA circuit</span></div>
+            </div>
+            <div class="circuit-branch">
+              <div class="circuit-pin"><strong>D9</strong><span>PWM signal</span></div>
+              <div class="circuit-node"><strong>Steering servo</strong><span>Sets the launch direction</span></div>
+              <span class="wire power-wire">Separate power supply</span>
+              <div class="circuit-node"><strong>4.8 V battery pack</strong><span>Powers the steering servo</span></div>
+            </div>
+          </div>
+          <figcaption class="ground-bus"><strong>Common GND</strong><span>Arduino, relay logic, servo, and servo battery negative</span></figcaption>
+        </figure>
+        <p class="source-note" id="gesture-model">
+          <strong>Gesture model.</strong> The laptop runs Google’s pretrained MediaPipe Gesture Recognizer (float16 v1).
+          The prototype code maps recognized gestures to launcher and aiming commands.
+          <a class="source-note" href="https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer#models">Model documentation</a> ·
+          <a class="source-note" href="https://github.com/google-ai-edge/mediapipe">MediaPipe source code</a>
+        </p>
+        <details class="disclosure">
+          <summary>View the reversible switch connection</summary>
+          <div class="details-body circuit-photo">
+            <img src="assets/relay-adapter.webp" alt="Removable terminal adapters and wires connecting the original switch circuit to the relay" loading="lazy">
+            <p>Removable spade adapters connect the original switch loop to the relay contacts. The original battery circuit powers the launcher motor.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" id="demo">
+        <div class="section-heading"><h2>Works-like demo</h2><p>52 seconds · At-table prototype test</p></div>
+        <video controls playsinline preload="none" poster="assets/demo-poster.webp" aria-label="iPONG gesture-control and rotating-base demonstration">
+          <source src="assets/demo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/demo.vtt" srclang="en" label="English descriptions" default>
+          <a href="assets/demo.mp4">Open the demonstration</a>
+        </video>
+        <div class="gesture-key"><span><b aria-hidden="true">👍</b>Start / resume</span><span><b aria-hidden="true">✋</b>Pause</span><span><b aria-hidden="true">✌</b>Left</span><span><b aria-hidden="true">✊</b>Center</span><span><b aria-hidden="true">☝</b>Right</span><span><b aria-hidden="true">👎</b>Random aim</span></div>
+        <p class="source-note">Random aim chooses among three positions independently of ball release.</p>
+      </section>
+
+      <section class="section" id="feedback">
+        <div class="section-heading"><h2>Changes after user testing</h2><p>Three returning participants tried the prototype in formative sessions.</p></div>
+        <div class="iteration-grid">
+          <article><h3>Camera mount</h3><div class="iteration-change"><span>Rotating</span><b aria-label="changed to">→</b><strong>Stationary</strong></div></article>
+          <article><h3>Commanded sweep</h3><div class="iteration-change"><span>30°</span><b aria-label="changed to">→</b><span>60°</span><b aria-label="changed to">→</b><strong>40°</strong></div></article>
+          <article><h3>Outdoor exposure</h3><div class="iteration-change"><span>Washed out</span><b aria-label="changed to">→</b><strong>Manual adjustment</strong></div></article>
+          <article><h3>Gesture hold</h3><div class="iteration-change"><span>1.0 s</span><b aria-label="changed to">→</b><strong>0.5 s</strong></div></article>
+        </div>
+        <details class="disclosure">
+          <summary>What participants observed</summary>
+          <div class="details-body"><p>A fixed camera kept the hand in view during turns. A 30° sweep felt narrow, and some shots missed the table at 60°. Later outdoor sessions benefited from manual exposure. The third participant found the shorter hold smoother. End-to-end latency and error rates remain to be measured.</p></div>
+        </details>
+      </section>
+
+      <section class="section" id="next">
+        <div class="section-heading"><h2>Beta CAD</h2><p>Three rollers support the rotating upper plate.</p></div>
+        <figure class="cad-preview">
+          <img src="assets/beta-turntable-preview.webp" width="1229" height="544" alt="Assembled turntable CAD with a transparent top plate on the left, and an exploded view of the plate, rollers, servo, and base on the right" loading="lazy" decoding="async">
+          <figcaption><span>Assembled view</span><span>Exploded view</span></figcaption>
+        </figure>
+        <div class="cad-file">
+          <p>Ø210 mm plates · 120° support spacing · ±3 mm axle adjustment</p>
+          <div class="cad-actions"><a class="button primary" href="assets/beta-turntable.step" download>Download STEP file</a><a class="text-link" href="assets/beta-turntable-preview.webp">Full-size image</a></div>
+        </div>
+        <h3 class="roadmap-title">Future work</h3>
+        <div class="roadmap"><article><h4>Package electronics</h4><p>Check fit, torque, and wiring.</p></article><article><h4>Test recognition</h4><p>Vary distance, lighting, and user height.</p></article><article><h4>Compare controls</h4><p>Test gestures against an IR remote.</p></article><article><h4>Sync aim and release</h4><p>Measure settling time and landing positions.</p></article></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap project-footer"><a class="project-brand" href="./">Ziyuan Guo</a><span>iPONG Play redesign · UT Austin · Fall 2026</span><a href="#top">Back to top</a></footer>
+<noscript><div class="noscript">Interactive charts and system models require JavaScript. <a href="assets/hoq-relationships.csv">Download the HoQ matrix</a>.</div></noscript>
+</body>
+</html>
