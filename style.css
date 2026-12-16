@@ -155,7 +155,7 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
 }
 .hero-inner { padding-block: calc(var(--project-header-height) + 1.75rem) 3.25rem; }
 .hero .eyebrow { max-width: 60ch; margin-bottom: 1.15rem; color: var(--muted); }
-.hero h1 { font-size: clamp(3.65rem, 6.7vw, 6.65rem); letter-spacing: -.06em; line-height: .95; text-wrap: initial; }
+.hero h1 { font-size: clamp(2.8rem, 5.15vw, 4.75rem); letter-spacing: -.055em; line-height: .98; text-wrap: initial; }
 .hero h1 span { display: block; color: var(--accent-strong); }
 .hero-intro { max-width: 39ch; margin-top: 1.4rem; font-size: clamp(1rem, 1.8vw, 1.25rem); color: var(--ink); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.3rem; margin-top: 1.55rem; }
@@ -452,7 +452,7 @@ tfoot th, tfoot td { background: var(--raised); font-weight: 620; }
   }
   .hero-inner { padding-block: 13rem 2rem; }
   .hero .eyebrow { max-width: 42ch; font-size: .65rem; }
-  .hero h1 { font-size: clamp(3rem, 12vw, 6rem); }
+  .hero h1 { font-size: clamp(1.85rem, 8.5vw, 4.1rem); }
   .hero-intro { margin-top: .9rem; }
   .hero-actions { margin-top: 1.05rem; }
   .comparison-card h3 { font-size: 1.02rem; }
