@@ -166,7 +166,36 @@ function initHoq(){
  $('#er-search').addEventListener('input',e=>renderRequirements(e.target.value));
  $('#hoq-loading').hidden=true;
 }
+
+function initHeroVideo() {
+  const video = $('#hero-video');
+  if (!video) return;
+
+  const toggle = $('.hero-video-toggle');
+  const icon = toggle.querySelector('span');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const updateToggle = () => {
+    toggle.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+    icon.textContent = video.paused ? '▶' : 'Ⅱ';
+  };
+  const play = () => video.play().catch(updateToggle);
+
+  video.addEventListener('play', updateToggle);
+  video.addEventListener('pause', updateToggle);
+  video.addEventListener('error', () => { toggle.hidden = true; });
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) video.pause();
+  });
+  toggle.addEventListener('click', () => {
+    if (video.paused) play();
+    else video.pause();
+  });
+  toggle.hidden = false;
+  if (!reducedMotion.matches) play();
+}
+
 initSectionIndex();
+initHeroVideo();
 fetch('assets/data.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}).then(data=>{DATA=data;if($('#survey-chart'))initStory();if($('#relationship-table'))initHoq();}).catch(()=>{
  const box=document.createElement('p');box.className='load-error';box.textContent='The interactive data could not load. Please reload this page or download the relationship CSV.';$('#main').prepend(box);
 });

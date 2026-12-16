@@ -6,11 +6,11 @@
   <meta name="description" content="Ziyuan Guo’s iPONG Play redesign adds gesture control and a motorized turntable to a table tennis launcher.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="iPONG Play Redesign | Ziyuan Guo">
-  <meta property="og:image" content="https://ziyuan-psy.github.io/assets/demo-poster.webp">
+  <meta property="og:image" content="https://guo-ziyuan.github.io/assets/ipong-hero-poster.webp">
   <title>iPONG Play Redesign | Ziyuan Guo</title>
   <link rel="icon" href="assets/favicon.svg?v=orange" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=design-evidence">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=hero-video">
+  <script src="app.js?v=hero-video" defer></script>
 </head>
 <body class="portfolio-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,10 @@
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="project-title">
-    <img class="hero-media" src="assets/demo-poster.webp" width="1280" height="720" alt="The prototype launching a ball during a table tennis drill" fetchpriority="high">
+    <video class="hero-media" id="hero-video" src="assets/ipong-hero.mp4" poster="assets/ipong-hero-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <button class="hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Play background video" hidden>
+      <span aria-hidden="true">▶</span>
+    </button>
     <div class="wrap hero-inner">
       <p class="eyebrow">UT Austin · Product Design, Development and Prototyping · Fall 2026</p>
       <h1 id="project-title">iPONG Play <span>Redesign</span></h1>
@@ -114,7 +117,7 @@
         </details>
         <div class="comparison-pair">
           <figure class="comparison-card">
-            <img class="original-photo" src="assets/original-ipong-play.webp" width="900" height="900" alt="Original orange JOOLA iPONG Play launcher without the rotating base" loading="lazy" decoding="async">
+            <img class="original-photo" src="assets/original-product.webp" width="1455" height="1046" alt="Original JOOLA iPONG Play with a close-up of its power switch and a stated feed rate of 30 balls per minute" loading="lazy" decoding="async">
             <figcaption>
               <h3>Original iPONG Play</h3>
               <ul class="feature-list"><li>On-device switch</li><li>Reposition by hand</li><li>Fixed aim during play</li></ul>
