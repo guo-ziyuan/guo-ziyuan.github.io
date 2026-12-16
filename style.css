@@ -93,6 +93,15 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
+.portfolio-page { --project-header-height: 66px; }
+.portfolio-page .case-header {
+  margin-bottom: calc(-1 * var(--project-header-height));
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--surface) 88%, transparent),
+    color-mix(in srgb, var(--surface) 65%, transparent));
+  backdrop-filter: blur(3px);
+}
 .project-header {
   display: flex;
   align-items: center;
@@ -111,14 +120,11 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
 }
 
 .hero {
-  --hero-video-width: 754px;
-  --hero-video-height: 424px;
-  --hero-video-right: max(1rem, (100% - 1280px) / 2);
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(470px, 42vw, 580px);
+  min-height: clamp(500px, 36.5vw, 650px);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--bg);
@@ -126,38 +132,37 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
 .hero-media {
   position: absolute;
   z-index: -2;
-  inset: 50% var(--hero-video-right) auto auto;
-  width: min(100%, var(--hero-video-width));
-  height: auto;
-  transform: translateY(-50%);
-  mask-image:
-    linear-gradient(90deg, transparent, #000 23%, #000 96%, transparent),
-    linear-gradient(0deg, transparent, #000 9%, #000 94%, transparent);
-  mask-composite: intersect;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
 }
 .hero::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   background: linear-gradient(90deg,
-    var(--bg) 17%,
-    color-mix(in srgb, var(--bg) 90%, transparent) 30%,
-    color-mix(in srgb, var(--bg) 65%, transparent) 41%,
-    color-mix(in srgb, var(--bg) 27%, transparent) 52%,
-    transparent 65%);
+    color-mix(in srgb, var(--bg) 97%, transparent),
+    color-mix(in srgb, var(--bg) 93%, transparent) 23%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 34%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 42%,
+    color-mix(in srgb, var(--bg) 20%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 5%, transparent) 59%,
+    transparent 68%);
   pointer-events: none;
   content: "";
 }
-.hero-inner { padding-block: 3.5rem clamp(2.5rem, 4.35vw, 4.25rem); }
+.hero-inner { padding-block: calc(var(--project-header-height) + 1.75rem) 3.25rem; }
 .hero .eyebrow { max-width: 60ch; margin-bottom: 1.15rem; color: var(--muted); }
-.hero h1 { font-size: clamp(3.9rem, 8.7vw, 8rem); letter-spacing: -.065em; line-height: .94; text-wrap: initial; }
+.hero h1 { font-size: clamp(3.65rem, 6.7vw, 6.65rem); letter-spacing: -.06em; line-height: .95; text-wrap: initial; }
 .hero h1 span { display: block; color: var(--accent-strong); }
 .hero-intro { max-width: 39ch; margin-top: 1.4rem; font-size: clamp(1rem, 1.8vw, 1.25rem); color: var(--ink); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.3rem; margin-top: 1.55rem; }
 .hero-video-toggle {
   position: absolute;
-  right: calc(var(--hero-video-right) + 1rem);
-  bottom: calc((100% - var(--hero-video-height)) / 2 + 1rem);
+  right: clamp(1rem, 3vw, 2.75rem);
+  bottom: 1.25rem;
   width: 44px;
   height: 44px;
   border: 1px solid #18212e38;
@@ -431,27 +436,21 @@ tfoot th, tfoot td { background: var(--raised); font-weight: 620; }
 
 @media (max-width: 49rem) {
   :root { --page-width: calc(100% - 36px); }
+  .portfolio-page { --project-header-height: 56px; }
   .project-header { min-height: 55px; }
-  .hero { min-height: 535px; align-items: end; }
-  .hero-media {
-    inset: 0 0 auto;
-    height: min(68%, 345px);
-    margin-inline: auto;
-    object-fit: cover;
-    object-position: 53% 48%;
-    transform: none;
-    mask-image: linear-gradient(#000 73%, transparent);
-  }
-  .hero-video-toggle { top: 1rem; right: 1rem; bottom: auto; }
+  .hero { min-height: 560px; align-items: end; }
+  .hero-media { object-position: 53% 48%; }
+  .hero-video-toggle { top: calc(var(--project-header-height) + .85rem); bottom: auto; }
   .hero::before {
     background: linear-gradient(0deg,
-      var(--bg) 30%,
-      color-mix(in srgb, var(--bg) 95%, transparent) 41%,
-      color-mix(in srgb, var(--bg) 72%, transparent) 57%,
-      color-mix(in srgb, var(--bg) 28%, transparent) 69%,
-      transparent 80%);
+      var(--bg),
+      color-mix(in srgb, var(--bg) 98%, transparent) 26%,
+      color-mix(in srgb, var(--bg) 93%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 66%, transparent) 57%,
+      color-mix(in srgb, var(--bg) 25%, transparent) 72%,
+      transparent 88%);
   }
-  .hero-inner { padding-block: 10rem 2rem; }
+  .hero-inner { padding-block: 13rem 2rem; }
   .hero .eyebrow { max-width: 42ch; font-size: .65rem; }
   .hero h1 { font-size: clamp(3rem, 12vw, 6rem); }
   .hero-intro { margin-top: .9rem; }
