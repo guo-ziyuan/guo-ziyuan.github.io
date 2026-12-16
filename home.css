@@ -1,9 +1,12 @@
+.home-header .header-link { text-decoration-line: none; }
+.home-header .header-link[aria-current] { text-decoration-line: underline; }
+
 .home-intro {
   display: grid;
   grid-template-columns: 1fr 1.04fr;
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(2.5rem, 4.6vw, 4.25rem);
 }
 
 .home-bio h1 {
@@ -16,15 +19,11 @@
 
 .home-bio h1 span { color: var(--accent-strong); }
 
-.home-bio p {
-  max-width: 34ch;
-  margin-block: 1.25rem 1.5rem;
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-  line-height: 1.5;
-}
+.home-bio .button { margin-top: clamp(1.25rem, 2.15vw, 1.8rem); }
 
 .home-feature {
-  position: relative;
+  justify-self: center;
+  width: min(100%, 24rem);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1.4rem;
@@ -34,20 +33,6 @@
 .home-feature img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1.42;
-  object-fit: cover;
-  object-position: 50% 46%;
-}
-
-.home-feature figcaption {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  padding: .4rem .67rem;
-  border-radius: .35rem;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: .75rem;
 }
 
 .home-projects {
@@ -139,7 +124,6 @@
 @media (max-width: 39rem) {
   .home-intro { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .home-bio h1 { font-size: clamp(3.4rem, 11vw, 4.8rem); }
-  .home-feature figcaption { right: .65rem; bottom: .65rem; }
   .home-card { min-height: 15rem; }
 }
 

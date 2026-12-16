@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ziyuan Guo’s portfolio of product design, hands-on prototyping, and sports analytics projects.">
+  <meta name="description" content="Selected projects by Ziyuan Guo.">
   <meta name="theme-color" content="#f3f5f7">
   <meta property="og:title" content="Ziyuan Guo | Portfolio">
   <meta property="og:image" content="https://guo-ziyuan.github.io/assets/roller-base.webp">
@@ -25,10 +25,26 @@
     }
     routeIpongSection();
     window.addEventListener('hashchange', routeIpongSection);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const homeLink = document.querySelector('.home-header nav a[href="./"]');
+      const projectsLink = document.querySelector('.home-header nav a[href="#projects"]');
+      function updateHomeNavigation() {
+        if (location.hash === '#projects') {
+          homeLink.removeAttribute('aria-current');
+          projectsLink.setAttribute('aria-current', 'location');
+        } else {
+          projectsLink.removeAttribute('aria-current');
+          homeLink.setAttribute('aria-current', 'page');
+        }
+      }
+      updateHomeNavigation();
+      window.addEventListener('hashchange', updateHomeNavigation);
+    }, {once: true});
   </script>
   <link rel="icon" href="assets/favicon.svg?v=orange" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=hero-full-bleed">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=portrait">
 </head>
 <body class="home-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -46,12 +62,10 @@
     <section class="home-intro" aria-labelledby="home-title">
       <div class="home-bio">
         <h1 id="home-title">Hi, I’m<br>Ziyuan Guo<span>.</span></h1>
-        <p>My work spans product design, hands-on prototyping, and sports analytics.</p>
         <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="home-feature">
-        <img src="assets/roller-base.webp" width="1200" height="900" alt="Top view of the motorized iPONG turntable prototype, with three red roller mounts" fetchpriority="high">
-        <figcaption>iPONG Play · Turntable prototype</figcaption>
+        <img src="assets/ziyuan-portrait.webp" width="1152" height="1536" alt="Portrait beside a mechanical exhibit" fetchpriority="high">
       </figure>
     </section>
 
