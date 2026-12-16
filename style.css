@@ -241,7 +241,7 @@ details[open] > summary::after { content: "−"; }
 .function-node.added { border-color: #a993d0; background: #f0eafd; }
 .model-branch { display: flex; gap: .5rem; flex-wrap: wrap; font-size: .76rem; padding-left: 5rem; color: var(--muted); }
 .model-branch span { padding: .3rem .55rem; border-radius: 4px; background: var(--raised); }
-.model-panel > .source-note, #engineering > .source-note, #demo > .source-note { margin-top: .9rem; }
+.model-panel > .source-note, #engineering > .source-note, #circuit > .source-note, #demo > .source-note { margin-top: .9rem; }
 
 .hoq-summary { display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(1rem, 4vw, 2.6rem); align-items: center; }
 .hoq-preview { padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

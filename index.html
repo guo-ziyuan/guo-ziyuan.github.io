@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://ziyuan-psy.github.io/assets/demo-poster.webp">
   <title>iPONG Play Redesign | Ziyuan Guo</title>
   <link rel="icon" href="assets/favicon.svg?v=orange" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=project-nav">
+  <link rel="stylesheet" href="style.css?v=gesture-credit">
   <script src="app.js" defer></script>
 </head>
 <body class="portfolio-page">
@@ -203,7 +203,7 @@
           <div class="circuit-input">
             <div class="circuit-node"><strong>Webcam</strong><span>Captures gestures</span></div>
             <span class="wire">USB video</span>
-            <div class="circuit-node"><strong>Laptop</strong><span>Recognizes gestures</span></div>
+            <div class="circuit-node"><strong>Laptop</strong><span>MediaPipe gesture recognition</span></div>
             <span class="wire">USB serial + power</span>
             <div class="circuit-node controller"><strong>Arduino Uno</strong><span>Routes commands</span></div>
           </div>
@@ -223,6 +223,12 @@
           </div>
           <figcaption class="ground-bus"><strong>Common GND</strong><span>Arduino, relay logic, servo, and servo battery negative</span></figcaption>
         </figure>
+        <p class="source-note" id="gesture-model">
+          <strong>Gesture model.</strong> The laptop runs Google’s pretrained MediaPipe Gesture Recognizer (float16 v1).
+          The prototype code maps recognized gestures to launcher and aiming commands.
+          <a class="source-note" href="https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer#models">Model documentation</a> ·
+          <a class="source-note" href="https://github.com/google-ai-edge/mediapipe">MediaPipe source code</a>
+        </p>
         <details class="disclosure">
           <summary>View the reversible switch connection</summary>
           <div class="details-body circuit-photo">
