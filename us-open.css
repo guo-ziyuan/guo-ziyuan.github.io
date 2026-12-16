@@ -15,7 +15,6 @@ button {
   padding: 0;
   line-height: 1.35;
 }
-.project-links a { text-decoration-color: #a7b6cd; }
 .cover {
   position: relative;
   isolation: isolate;

@@ -3,11 +3,13 @@
   --bg: #f3f5f7;
   --surface: #fff;
   --raised: #e9eef3;
-  --ink: #18212e;
+  --brand-ink: #18212e;
+  --brand-link: #9b3b10;
+  --ink: var(--brand-ink);
   --muted: #495971;
   --line: #d8dfe7;
   --ball-orange: #ffa45c;
-  --accent: #9b3b10;
+  --accent: var(--brand-link);
   --accent-tint: #fff0e5;
   --accent-outline: #d88b5c;
   --accent-strong: #d35417;
@@ -65,7 +67,7 @@ em { color: var(--accent); }
   text-transform: uppercase;
 }
 .source-note { color: var(--muted); font-size: .81rem; line-height: 1.55; }
-a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sources-list a {
+a.source-note, .source-note a, .text-link, .hoq-toolbar > a, .sources-list a {
   text-decoration: underline;
   text-decoration-color: #ae7c61;
   text-underline-offset: .28em;
@@ -87,20 +89,12 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
 .skip { position: fixed; top: -100px; left: .8rem; z-index: 99; padding: .65rem; background: var(--surface); }
 .skip:focus { top: .8rem; }
 .case-header {
+  --accent: var(--brand-link);
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--line);
   background: var(--surface);
-}
-.portfolio-page { --project-header-height: 66px; }
-.portfolio-page .case-header {
-  margin-bottom: calc(-1 * var(--project-header-height));
-  border-bottom-color: transparent;
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--surface) 88%, transparent),
-    color-mix(in srgb, var(--surface) 65%, transparent));
-  backdrop-filter: blur(3px);
+  color: var(--brand-ink);
 }
 .project-header {
   display: flex;
@@ -111,7 +105,12 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
 }
 .project-brand { font-weight: 660; letter-spacing: -.02em; }
 .project-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1.5rem; }
-.project-links [aria-current] { color: var(--accent); text-decoration-color: currentColor; font-weight: 650; }
+.project-links [aria-current] {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
 @media (max-width: 27rem) {
   .project-header { gap: .6rem; }
   .project-header .project-brand { white-space: nowrap; }
@@ -153,7 +152,7 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
   pointer-events: none;
   content: "";
 }
-.hero-inner { padding-block: calc(var(--project-header-height) + 1.75rem) 3.25rem; }
+.hero-inner { padding-block: 3.5rem 3.25rem; }
 .hero .eyebrow { max-width: 60ch; margin-bottom: 1.15rem; color: var(--muted); }
 .hero h1 { font-size: clamp(2.8rem, 5.15vw, 4.75rem); letter-spacing: -.055em; line-height: .98; text-wrap: initial; }
 .hero h1 span { display: block; color: var(--accent-strong); }
@@ -436,11 +435,10 @@ tfoot th, tfoot td { background: var(--raised); font-weight: 620; }
 
 @media (max-width: 49rem) {
   :root { --page-width: calc(100% - 36px); }
-  .portfolio-page { --project-header-height: 56px; }
   .project-header { min-height: 55px; }
   .hero { min-height: 560px; align-items: end; }
   .hero-media { object-position: 53% 48%; }
-  .hero-video-toggle { top: calc(var(--project-header-height) + .85rem); bottom: auto; }
+  .hero-video-toggle { top: .85rem; bottom: auto; }
   .hero::before {
     background: linear-gradient(0deg,
       var(--bg),
