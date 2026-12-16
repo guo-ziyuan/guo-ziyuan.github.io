@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://ziyuan-psy.github.io/assets/demo-poster.webp">
   <title>iPONG Play Redesign | Ziyuan Guo</title>
   <link rel="icon" href="assets/favicon.svg?v=orange" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=gesture-credit">
+  <link rel="stylesheet" href="style.css?v=design-evidence">
   <script src="app.js" defer></script>
 </head>
 <body class="portfolio-page">
@@ -41,14 +41,15 @@
   <div class="project-layout wrap">
     <aside class="project-sidebar">
       <details class="section-index" open>
-        <summary>On this page <span class="section-index-current" aria-hidden="true">Before &amp; after</span></summary>
+        <summary>On this page <span class="section-index-current" aria-hidden="true">Mission &amp; comparison</span></summary>
         <nav aria-label="On this page">
           <p class="section-index-title" aria-hidden="true">On this page</p>
           <ul>
-            <li><a href="#mission" aria-current="location">Before &amp; after</a></li>
+            <li><a href="#mission" aria-current="location">Mission &amp; comparison</a></li>
             <li><a href="#research">Customer research</a></li>
             <li><a href="#system">System models</a></li>
             <li><a href="#engineering">House of Quality</a></li>
+            <li><a href="#ideation">Idea generation</a></li>
             <li><a href="#concepts">Concept selection</a></li>
             <li><a href="#prototype">Prototyping</a></li>
             <li><a href="#circuit">Circuit architecture</a></li>
@@ -66,6 +67,51 @@
           <h2>Before &amp; after</h2>
           <p>Make solo practice easier for beginners by keeping the original launcher and moving its controls to the player.</p>
         </div>
+        <details class="disclosure mission-statement" id="mission-statement">
+          <summary>Mission statement</summary>
+          <div class="details-body">
+            <p class="source-note">Initial project brief, before customer research and prototyping.</p>
+            <dl class="mission-fields">
+              <div>
+                <dt>Product description</dt>
+                <dd>A compact iPONG Play redesign for faster, more repeatable trajectory adjustment. The stretch goal is a vision-guided lateral catcher that returns balls to the existing hopper.</dd>
+              </div>
+              <div>
+                <dt>Key goals</dt>
+                <dd>Make affordable solo practice more useful, preserve portability and simple operation, and reduce interruptions from repositioning and ball collection.</dd>
+              </div>
+              <div>
+                <dt>Primary market and lead users</dt>
+                <dd>Recreational and beginner players practicing alone at home, on campus, or at recreation centers. Lead users include frequent solo players and owners of entry-level launchers.</dd>
+              </div>
+              <div>
+                <dt>Secondary markets</dt>
+                <dd>Clubs, university recreation programs, beginner coaches, families, schools, and community centers.</dd>
+              </div>
+              <div>
+                <dt>Assumptions</dt>
+                <dd>Use standard 40 mm balls and a regulation table. Keep the existing feeder and launcher, and mount trajectory adjustments externally. The stretch concept assumes a gravity return and a small set of lateral capture zones.</dd>
+              </div>
+              <div>
+                <dt>Stakeholders</dt>
+                <dd>Recreational players, coaches, clubs and facilities, the manufacturer, the designer, and test users.</dd>
+              </div>
+              <div>
+                <dt>Design opportunities</dt>
+                <dd>Explore indexed angles, locking, quick adjustment, and removable mounting. For the catcher, explore a foldable net and funnel on a low motorized base.</dd>
+              </div>
+              <div>
+                <dt>Scope limits</dt>
+                <dd>Focus on trajectory adjustment. Advanced spin and drill programming are outside the core scope. The stretch catcher would cover a limited range of returns along the table, with commercial reliability and free-roaming navigation beyond the brief.</dd>
+              </div>
+              <div>
+                <dt>State of the art</dt>
+                <dd>The Play is the entry-level baseline. The Trainer and V300 add shooting adjustments, and a separate catch net collects returns for manual refill.</dd>
+              </div>
+            </dl>
+            <p class="source-note">JOOLA reference products · <a href="https://joola.com/products/ipong-play-table-tennis-training-robot-with-abs-balls">Play</a> · <a href="https://joola.com/products/ipong-trainer-table-tennis-training-robot-with-abs-balls">Trainer</a> · <a href="https://joola.com/products/ipong-v300-table-tennis-training-robot">V300</a> · <a href="https://joola.com/products/carbon-fiber-table-tennis-ball-catch-net">Catch net</a></p>
+          </div>
+        </details>
         <div class="comparison-pair">
           <figure class="comparison-card">
             <img class="original-photo" src="assets/original-ipong-play.webp" width="900" height="900" alt="Original orange JOOLA iPONG Play launcher without the rotating base" loading="lazy" decoding="async">
@@ -162,24 +208,134 @@
         <p class="source-note">Survey-based CN weights are displayed to one decimal. The full matrix retains source values, priorities, and the evidence for each need.</p>
       </section>
 
+      <section class="section" id="ideation">
+        <div class="section-heading"><h2>Idea generation</h2></div>
+        <div class="method-row"><div><strong>60</strong><span>Brainstorm ideas</span></div><div><strong>C-sketch</strong><span>Collaborative sketching</span></div><div><strong>10</strong><span>Analogies</span></div><div><strong>9</strong><span>TRIZ ideas</span></div></div>
+        <details class="disclosure" id="idea-methods">
+          <summary>Explore the four idea-generation methods</summary>
+          <div class="details-body idea-methods">
+            <article>
+              <h3>Brainstorming</h3>
+              <p>The mind map groups 60 ideas by function, including ready and pause controls, aiming, launch speed, feed cadence, and recovery.</p>
+              <figure class="evidence-figure">
+                <a href="assets/brainstorm-map.pdf"><img src="assets/brainstorm-map.webp" width="2400" height="1696" alt="Overview of the brainstorming map, showing branches from product functions to numbered mechanism ideas" loading="lazy" decoding="async"></a>
+                <figcaption><a class="source-note" href="assets/brainstorm-map.pdf">Full brainstorming map and branch descriptions (PDF)</a></figcaption>
+              </figure>
+            </article>
+            <article>
+              <h3>C-sketch</h3>
+              <p>The 5–3–4 session developed ideas such as the motorized swivel base, a three-way feed gate, remote start and pause, and hopper-mounted collection.</p>
+              <details class="disclosure">
+                <summary>View the five original hand-drawn C-sketch sheets</summary>
+                <div class="details-body evidence-gallery">
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-1.webp">
+                      <img src="assets/c-sketch-1.webp" width="1900" height="1486" alt="Hand drawings of a hopper-top catching net, a three-way feed flap and an adjustable spring" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Three-way feed, spring adjustment, and a hopper-top net</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-2.webp">
+                      <img src="assets/c-sketch-2.webp" width="1900" height="1473" alt="Hand drawings and notes on a motorized swivel base, camera commands and a net with a funnel" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Swivel base, camera control, and a funnel net</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-3.webp">
+                      <img src="assets/c-sketch-3.webp" width="1900" height="1469" alt="Hand drawings of a palm-sized remote, a removable hopper and two flywheels" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Palm remote, removable hopper, and a twin-wheel alternative</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-4.webp">
+                      <img src="assets/c-sketch-4.webp" width="1484" height="1900" alt="Hand drawing of a table and launcher, with notes on camera-guided targeting and collection" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Camera-guided placement and a larger collection bin</figcaption>
+                  </figure>
+                  <figure class="evidence-figure">
+                    <a href="assets/c-sketch-5.webp">
+                      <img src="assets/c-sketch-5.webp" width="1900" height="1476" alt="Hand drawings of a multifunction remote, a stabilizing pad and a catching net over a spiral feed" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Multifunction remote, stabilizing pad, and return net</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </article>
+            <article>
+              <h3>Design by analogy</h3>
+              <ul class="method-examples">
+                <li><strong>Near domain</strong> A tennis launcher separates setup from player-authorized start.</li>
+                <li><strong>Distant domain</strong> A windshield wiper suggests a bounded sweep and a parked position for a moving guide.</li>
+              </ul>
+              <a class="source-note" href="assets/design-by-analogy.pdf">All five near-domain and five distant-domain ideas (PDF)</a>
+            </article>
+            <article>
+              <h3>TRIZ</h3>
+              <ul class="method-examples">
+                <li><strong>Control reach vs. cost</strong> Try a simple infrared remote.</li>
+                <li><strong>Placement variation vs. cost</strong> Move a light outlet guide while the body stays fixed.</li>
+                <li><strong>Recovery time vs. packed size</strong> Combine the pickup container and hopper.</li>
+              </ul>
+              <a class="source-note" href="assets/triz-workups.pdf">Three contradiction workups and nine ideas (PDF)</a>
+            </article>
+          </div>
+        </details>
+        <details class="disclosure" id="full-concepts">
+          <summary>View all five full-system concept sketches</summary>
+          <div class="details-body">
+            <p class="source-note">The 28 shortlisted ideas informed five system concepts. These AI-assisted sketch-style redraws show each concept’s controls, ball feed, aiming, speed adjustment, and recovery. Select a sheet to open it at full size.</p>
+            <div class="evidence-gallery">
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-1.webp">
+                  <img src="assets/system-concept-1.webp" width="1536" height="1024" alt="Complete rotating-cradle system with infrared remote, spring cutaway, and collection bag below the table" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Remote-controlled rotating cradle</h3><p>An infrared remote starts and pauses delivery. The entire launcher turns on a powered cradle.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-2.webp">
+                  <img src="assets/system-concept-2.webp" width="1536" height="1024" alt="Fixed launcher with a pivoting outlet guide, shared-drive linkage, spring adjustment, and refill bag" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Oscillating outlet guide</h3><p>A linkage sweeps the outlet guide while the launcher and hopper stay fixed.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-3.webp">
+                  <img src="assets/system-concept-3.webp" width="1536" height="1024" alt="Fixed hopper feeding an internal rotating spring launcher through a transfer pocket, with collection and docking views" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Single rotating launch module</h3><p>A fixed spiral chute feeds one rotating launch assembly through a new transfer pocket.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-4.webp">
+                  <img src="assets/system-concept-4.webp" width="1536" height="1024" alt="Three-direction launcher with a spiral hopper, routing gate, three fixed spring strikers, and recovery net" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Three-direction spring launcher</h3><p>A motorized feed gate routes each ball to one of three fixed spring strikers.</p></figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <a href="assets/system-concept-5.webp">
+                  <img src="assets/system-concept-5.webp" width="1536" height="1024" alt="Gesture-operated trainer with interchangeable aim inserts, spring-energy options, and a detachable pickup hopper" loading="lazy" decoding="async">
+                </a>
+                <figcaption><h3>Gesture-operated modular trainer</h3><p>A ready gesture starts the drill. Interchangeable outlet inserts set aim between sets.</p></figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </section>
+
       <section class="section" id="concepts">
         <div class="section-heading"><h2>Concept selection</h2></div>
-        <div class="method-row"><div><strong>60</strong><span>Brainstorm ideas</span></div><div><strong>C-sketch</strong><span>Collaborative sketching</span></div><div><strong>10</strong><span>Analogies</span></div><div><strong>9</strong><span>TRIZ ideas</span></div></div>
-        <div class="concept-gallery">
-          <figure><img src="assets/concept-1.webp" alt="Concept sketch of a gesture interface" loading="lazy"><figcaption><h3>Gesture control</h3><span>Built</span></figcaption></figure>
-          <figure><img src="assets/concept-2.webp" alt="Concept sketch of an external rotating platform" loading="lazy"><figcaption><h3>Rotating base</h3><span>Built</span></figcaption></figure>
-          <figure><img src="assets/concept-3.webp" alt="Concept sketch of an infrared remote" loading="lazy"><figcaption><h3>IR remote</h3><span>Comparison candidate</span></figcaption></figure>
-          <figure><img src="assets/concept-4.webp" alt="Concept sketch of an adjustable spring draw" loading="lazy"><figcaption><h3>Variable spring draw</h3><span>On hold</span></figcaption></figure>
-          <figure><img src="assets/concept-5.webp" alt="Concept sketch of an auxiliary spring" loading="lazy"><figcaption><h3>Auxiliary spring</h3><span>On hold</span></figcaption></figure>
-        </div>
         <div class="selection-summary">
           <div><h3>IR remote ranked first.</h3><p>The retrospective matrix favored IR control. The prototype pairs gestures with the rotating base. An IR remote is the next control comparison.</p></div>
           <div id="selection-chart" class="bar-chart"></div>
         </div>
         <details class="disclosure">
-          <summary>Idea generation, decision matrix, and Pugh chart</summary>
+          <summary>Scored alternatives, decision matrix, and Pugh chart</summary>
           <div class="details-body">
-            <p>Brainstorming and C-sketch explored control, steering, feeding, and recovery. Design by analogy included tennis launcher controls and wiper motion. TRIZ explored cost and packaging tradeoffs.</p>
+            <div class="concept-gallery">
+              <figure><img src="assets/concept-1.webp" alt="Detail of a gesture interface" loading="lazy"><figcaption><h3>Gesture control</h3><span>Built</span></figcaption></figure>
+              <figure><img src="assets/concept-2.webp" alt="Detail of an external rotating platform" loading="lazy"><figcaption><h3>Rotating base</h3><span>Built</span></figcaption></figure>
+              <figure><img src="assets/concept-3.webp" alt="Detail of an infrared remote" loading="lazy"><figcaption><h3>IR remote</h3><span>Comparison candidate</span></figcaption></figure>
+              <figure><img src="assets/concept-4.webp" alt="Detail of an adjustable spring draw" loading="lazy"><figcaption><h3>Variable spring draw</h3><span>On hold</span></figcaption></figure>
+              <figure><img src="assets/concept-5.webp" alt="Detail of an auxiliary spring" loading="lazy"><figcaption><h3>Auxiliary spring</h3><span>On hold</span></figcaption></figure>
+            </div>
             <p>The weighted matrix uses 12 designer-assigned criteria and 1–5 ratings relative to the original. The Pugh chart shows the same judgments as +, 0, and −.</p>
             <div class="segmented" role="group" aria-label="Selection method"><button class="active" data-selection="weighted" aria-pressed="true">Weighted matrix</button><button data-selection="pugh" aria-pressed="false">Pugh chart</button></div>
             <div class="table-scroll" tabindex="0" aria-label="Concept selection matrix, scroll horizontally"><table id="selection-matrix"></table></div>
