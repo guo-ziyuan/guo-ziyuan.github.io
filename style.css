@@ -343,8 +343,9 @@ details[open] > summary::after { content: "−"; }
 .power-wire::before, .power-wire::after { width: 2px; min-height: .4rem; flex: 1; clip-path: none; background: var(--power); content: ""; }
 .ground-bus { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 1rem; padding-top: .7rem; border-top: 1px dashed var(--muted); color: var(--muted); font: .75rem/1.4 var(--mono); }
 .ground-bus strong { color: var(--ink); }
-.circuit-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; align-items: center; }
-.circuit-photo img { border-radius: 6px; }
+.circuit-photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+.circuit-photo img { width: 100%; height: auto; border-radius: 6px; }
+.circuit-photo figcaption { margin-top: .55rem; color: var(--muted); font-size: .81rem; }
 
 #demo video { width: 100%; aspect-ratio: 16 / 9; border-radius: 7px; background: #050710; }
 .gesture-key { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
