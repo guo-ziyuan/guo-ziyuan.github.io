@@ -111,36 +111,35 @@ a.source-note, .source-note a, .text-link, .header-link, .hoq-toolbar > a, .sour
 }
 
 .hero {
+  --hero-bg: #090f1c;
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: end;
-  min-height: clamp(475px, 47vw, 720px);
+  min-height: clamp(460px, 42vw, 580px);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background: #121822;
+  background: var(--hero-bg);
 }
 .hero-media {
   position: absolute;
   z-index: -2;
-  inset: 0 0 0 auto;
-  width: 89%;
+  inset: 0 max(0px, (100% - 1750px) / 2) 0 auto;
+  width: min(78%, 1000px);
   height: 100%;
   object-fit: cover;
-  object-position: 56% 54%;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
 }
 .hero::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background:
-    linear-gradient(90deg, #090f1c 4%, #090f1ce8 28%, #090f1c68 60%, #090f1c15 100%),
-    linear-gradient(0deg, #090f1c 0%, #090f1c26 49%, transparent 100%);
+  background: linear-gradient(90deg, var(--hero-bg) 18%, #090f1ca1 40%, #090f1c26 54%, transparent 65%);
   content: "";
 }
-.hero-inner { padding-block: 4.5rem clamp(2.7rem, 6vw, 5.3rem); }
+.hero-inner { padding-block: 3.5rem clamp(2.5rem, 4.35vw, 4.25rem); }
 .hero .eyebrow { max-width: 60ch; margin-bottom: 1.15rem; color: #f3e6dd; }
-.hero h1 { font-size: clamp(3.9rem, 9vw, 9rem); letter-spacing: -.065em; line-height: .94; text-wrap: initial; }
+.hero h1 { font-size: clamp(3.9rem, 8.7vw, 8rem); letter-spacing: -.065em; line-height: .94; text-wrap: initial; }
 .hero h1 span { display: block; color: var(--accent); }
 .hero-intro { max-width: 39ch; margin-top: 1.4rem; font-size: clamp(1rem, 1.8vw, 1.25rem); color: #e9e5e4; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.3rem; margin-top: 1.55rem; }
@@ -406,6 +405,10 @@ tfoot th, tfoot td { background: var(--raised); font-weight: 620; }
 .sources-list { font-size: .85rem; }
 .sources-list li { margin-block: .65rem; }
 
+@media (min-width: 1750px) {
+  .hero-media { mask-image: linear-gradient(90deg, transparent, #000 28%, #000 94%, transparent); }
+}
+
 @media (max-width: 69.999rem) {
   :root { --page-width: calc(100% - 56px); scroll-padding-top: 64px; }
   .portfolio-page .site-header { position: relative; }
@@ -423,9 +426,15 @@ tfoot th, tfoot td { background: var(--raised); font-weight: 620; }
   :root { --page-width: calc(100% - 36px); }
   .project-header { min-height: 55px; }
   .hero { min-height: 535px; }
-  .hero-media { width: 100%; height: 76%; object-position: 53% 46%; }
+  .hero-media {
+    inset: 0 0 auto;
+    width: 100%;
+    height: min(68%, 365px);
+    object-position: 53% 48%;
+    mask-image: linear-gradient(#000 88%, transparent);
+  }
   .hero-video-toggle { top: 1rem; bottom: auto; }
-  .hero::before { background: linear-gradient(0deg, #090f1c 8%, #090f1ce8 27%, #090f1c38 77%, #090f1c16 100%); }
+  .hero::before { background: linear-gradient(0deg, var(--hero-bg) 27%, #090f1cf2 36%, #090f1c68 58%, transparent 77%); }
   .hero-inner { padding-block: 10rem 2rem; }
   .hero .eyebrow { max-width: 42ch; font-size: .65rem; }
   .hero h1 { font-size: clamp(3rem, 12vw, 6rem); }
