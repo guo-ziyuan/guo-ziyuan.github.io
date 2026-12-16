@@ -196,6 +196,6 @@ function initHeroVideo() {
 
 initSectionIndex();
 initHeroVideo();
-fetch('assets/data.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}).then(data=>{DATA=data;if($('#survey-chart'))initStory();if($('#relationship-table'))initHoq();}).catch(()=>{
+fetch('/assets/data.json').then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}).then(data=>{DATA=data;if($('#survey-chart'))initStory();if($('#relationship-table'))initHoq();}).catch(()=>{
  const box=document.createElement('p');box.className='load-error';box.textContent='The interactive data could not load. Please reload this page or download the relationship CSV.';$('#main').prepend(box);
 });

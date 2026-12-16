@@ -20,14 +20,14 @@
     ]);
     function routeIpongSection() {
       if (ipongSections.has(location.hash.slice(1))) {
-        location.replace(`ipong.html${location.search}${location.hash}`);
+        location.replace(`/ipong/${location.search}${location.hash}`);
       }
     }
     routeIpongSection();
     window.addEventListener('hashchange', routeIpongSection);
 
     document.addEventListener('DOMContentLoaded', () => {
-      const homeLink = document.querySelector('.home-header nav a[href="./"]');
+      const homeLink = document.querySelector('.home-header nav a[href="/"]');
       const projectsLink = document.querySelector('.home-header nav a[href="#projects"]');
       function updateHomeNavigation() {
         if (location.hash === '#projects') {
@@ -42,19 +42,19 @@
       window.addEventListener('hashchange', updateHomeNavigation);
     }, {once: true});
   </script>
-  <link rel="icon" href="assets/favicon.svg?v=orange" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=site-nav">
-  <link rel="stylesheet" href="home.css?v=clean-home">
+  <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=site-nav">
+  <link rel="stylesheet" href="/home.css?v=clean-home">
 </head>
 <body class="home-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header case-header home-header">
     <div class="wrap project-header">
-      <a class="project-brand" href="./">Ziyuan Guo</a>
+      <a class="project-brand" href="/">Ziyuan Guo</a>
       <nav class="project-links" aria-label="Main navigation">
-        <a class="header-link" href="./" aria-current="page">Home</a>
+        <a class="header-link" href="/" aria-current="page">Home</a>
         <a class="header-link" href="#projects">Projects</a>
-        <a class="header-link" href="contact.html">Contact</a>
+        <a class="header-link" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
@@ -66,7 +66,7 @@
         <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="home-feature">
-        <img src="assets/ziyuan-portrait.webp" width="1152" height="1536" alt="Portrait beside a mechanical exhibit" fetchpriority="high">
+        <img src="/assets/ziyuan-portrait.webp" width="1152" height="1536" alt="Portrait beside a mechanical exhibit" fetchpriority="high">
       </figure>
     </section>
 
@@ -74,7 +74,7 @@
       <h2 id="projects-title">Selected projects</h2>
       <div class="home-project-grid">
         <article>
-          <a class="home-card home-card-ipong" href="ipong.html">
+          <a class="home-card home-card-ipong" href="/ipong/">
             <div class="home-card-copy">
               <p class="home-card-category">Product design</p>
               <h3>Gesture-Controlled Table Tennis Robot</h3>
@@ -82,12 +82,12 @@
               <span class="home-card-action">View project <span aria-hidden="true">→</span></span>
             </div>
             <div class="home-card-media">
-              <img src="assets/setup.webp" width="1073" height="1006" alt="" loading="lazy" decoding="async">
+              <img src="/assets/setup.webp" width="1073" height="1006" alt="" loading="lazy" decoding="async">
             </div>
           </a>
         </article>
         <article>
-          <a class="home-card home-card-tennis" href="us-open.html">
+          <a class="home-card home-card-tennis" href="/us-open/">
             <div class="home-card-copy">
               <p class="home-card-category">Sports analytics</p>
               <h3>2024 US Open</h3>
@@ -95,7 +95,7 @@
               <span class="home-card-action">View project <span aria-hidden="true">→</span></span>
             </div>
             <div class="home-card-media">
-              <img src="assets/sabalenka-us-open.webp" width="1460" height="1460" alt="" loading="lazy" decoding="async">
+              <img src="/assets/sabalenka-us-open.webp" width="1460" height="1460" alt="" loading="lazy" decoding="async">
             </div>
           </a>
         </article>
@@ -104,7 +104,7 @@
   </main>
 
   <footer class="wrap home-footer">
-    <a class="project-brand" href="./">Ziyuan Guo</a>
+    <a class="project-brand" href="/">Ziyuan Guo</a>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
 </body>
