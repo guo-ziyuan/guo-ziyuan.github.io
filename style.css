@@ -125,7 +125,6 @@ a.source-note, .source-note a, .text-link, .hoq-toolbar > a, .sources-list a {
   align-items: center;
   min-height: clamp(500px, 36.5vw, 650px);
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
 .hero-media {
@@ -181,7 +180,7 @@ a.source-note, .source-note a, .text-link, .hoq-toolbar > a, .sources-list a {
 .section-index a { display: block; padding: .44rem .65rem; border-left: 1px solid var(--line); color: var(--muted); font-size: .9rem; line-height: 1.4; }
 .section-index a:hover { color: var(--ink); background: var(--surface); }
 .section-index [aria-current] { border-left: 2px solid var(--accent-strong); background: var(--accent-tint); color: var(--accent); font-weight: 650; }
-.section { padding-block: clamp(2.75rem, 6vw, 5.3rem); border-bottom: 1px solid var(--line); }
+.section { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.7rem; margin-bottom: clamp(1.4rem, 3.5vw, 2.6rem); }
 .section-heading > p { max-width: 35ch; font-size: .96rem; }
 .comparison-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
