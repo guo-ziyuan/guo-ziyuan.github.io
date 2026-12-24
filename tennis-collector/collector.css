@@ -61,6 +61,22 @@
 .pose-grid img { width: 100%; height: clamp(14rem, 28vw, 23rem); object-fit: contain; padding: 1.15rem; }
 .pose-grid figcaption { display: flex; flex-direction: column; flex: 1; padding: 1.25rem clamp(1rem, 2.2vw, 1.6rem); }
 .pose-grid a { margin-top: auto; padding-top: 1rem; align-self: start; }
+.market-comparison dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .5rem 1rem;
+  margin: .85rem 0 0;
+}
+.market-comparison dt { font-weight: 650; }
+.market-comparison dd { margin: 0; color: var(--muted); }
+.design-question {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #477561;
+  background: #e6efeb;
+  color: var(--ink);
+}
+.design-question strong { display: block; }
 .dimensions { align-items: center; padding: clamp(1.3rem, 3vw, 2.3rem); border-radius: var(--radius); margin-top: 1.25rem; }
 .measurement { color: var(--ink); font-size: clamp(1.65rem, 3.1vw, 3rem); font-weight: 650; letter-spacing: -.04em; }
 .measurement small { font-size: .56em; }
