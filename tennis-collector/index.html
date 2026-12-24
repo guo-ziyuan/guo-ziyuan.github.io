@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foldable Tennis Ball Collector | Ziyuan Guo</title>
+  <meta name="description" content="A lead-user design study for car-free tennis practice. Explore a four-hoop roller, its folding mechanism and the packed CAD model.">
+  <meta name="theme-color" content="#e6efeb">
+  <meta property="og:title" content="Foldable Tennis Ball Collector | Ziyuan Guo">
+  <meta property="og:image" content="https://guo-ziyuan.github.io/assets/tennis-collector/roller-head.webp">
+  <link rel="canonical" href="https://guo-ziyuan.github.io/tennis-collector/">
+  <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=site-nav">
+  <link rel="stylesheet" href="collector.css">
+  <script src="fold.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header case-header">
+  <div class="wrap project-header">
+    <a class="project-brand" href="/">Ziyuan Guo</a>
+    <nav class="project-links" aria-label="Main navigation">
+      <a class="header-link" href="/">Home</a>
+      <a class="header-link" href="/#projects" aria-current="true">Projects</a>
+      <a class="header-link" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="collector-hero" aria-labelledby="collector-title">
+    <div class="wrap hero-layout">
+      <div>
+        <p class="eyebrow">Product design / Lead-user study</p>
+        <h1 id="collector-title">Foldable Tennis Ball Collector</h1>
+        <p class="deck">I wanted a roller that could pick up balls between drills and pack down for the bus ride home.</p>
+        <a class="button primary" href="#mechanism">Explore the fold <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <img src="/assets/tennis-collector/roller-head.webp" width="941" height="631" alt="Four colored hoops fan out between two hubs to form an open rolling cage." fetchpriority="high">
+        <figcaption>Roller head · Deployed CAD model</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap case-body">
+    <section class="practice" aria-labelledby="practice-title">
+      <img src="/assets/tennis-collector/walk-to-practice.webp" width="538" height="900" alt="A tennis player carrying a racket and backpack on the way to practice." loading="lazy">
+      <div>
+        <h2 id="practice-title">The walk to the court</h2>
+        <p>When I practice serves on my own, I walk or take public transit with a racket and 15 or more balls. After each drill, I have to collect them all myself.</p>
+        <p>A pickup tube is slim enough to carry, but I have to line it up over each ball. A roller lets me keep walking as I collect them. The part I wanted to change was the bulky cage I’d have to carry to and from the court.</p>
+      </div>
+    </section>
+
+    <section id="mechanism" aria-labelledby="fold-title">
+      <p class="eyebrow">Folding mechanism</p>
+      <h2 id="fold-title">How one hoop opens the cage</h2>
+      <p class="section-intro">A folding lantern gave me the starting point. Its ribs pivot at both ends and nest together when closed. I adapted that motion into four rectangular hoops. Their eight long sides form the pickup cage.</p>
+      <div class="mechanism-grid">
+        <div class="fold-panel">
+          <h3>How the hoops fan out</h3>
+          <div class="end-view" role="img" aria-label="End view of the deployed cage, with the four hoops spaced 45 degrees apart.">
+            <i style="--angle:0deg; --wire:#216c99"></i>
+            <i style="--angle:45deg; --wire:#00836a"></i>
+            <i style="--angle:90deg; --wire:#8458a1"></i>
+            <i style="--angle:135deg; --wire:#ba425a"></i>
+          </div>
+          <div class="fold-controls" hidden>
+            <div><label for="fold">Outer hoop angle</label><output for="fold" id="angle">135°</output></div>
+            <input id="fold" type="range" min="12" max="135" value="135" aria-valuetext="135 degrees, deployed">
+            <div class="range-ends" aria-hidden="true"><span>Folded</span><span>Deployed</span></div>
+          </div>
+        </div>
+        <div class="mechanism-notes">
+          <article>
+            <img src="/assets/tennis-collector/hub.webp" width="451" height="669" alt="Close-up of the left hub with four overlapping hoop carriers." loading="lazy">
+            <div><h3>Guide the middle hoops</h3><p>A peg on each hoop travels in a curved slot on its neighbor. As I turn the outer hoop, each peg reaches the end of its slot and picks up the next hoop. The stops set the open spacing at 45°.</p></div>
+          </article>
+          <article>
+            <img src="/assets/tennis-collector/spring-pin.webp" width="457" height="259" alt="Cutaway showing the coil spring around the sliding index pin." loading="lazy">
+            <div><h3>Lock either end position</h3><p>I pull a spring-loaded pin on the left hub to release the cage. When the outer hoop reaches the folded or open position, a hole lines up and the spring seats the pin.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="packing-title">
+      <p class="eyebrow">Concept CAD</p>
+      <h2 id="packing-title">From rolling to packed</h2>
+      <p class="section-intro">Folding the cage still left a frame and handle sticking out. I gave the frame a quarter-turn about the roller axle and made the telescopic handle detachable.</p>
+      <div class="pose-grid">
+        <figure>
+          <img src="/assets/tennis-collector/deployed.webp" width="516" height="760" alt="Working configuration with the handle extended above the open cage." loading="lazy">
+          <figcaption><h3>On the court</h3><p>The handle screws into the upright frame. Short axles at the ends leave the center of the roller open for balls.</p><a class="text-link" href="/assets/tennis-collector/deployed.step" download>Download deployed CAD (STEP)</a></figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/tennis-collector/packed.webp" width="1004" height="703" alt="Folded hoops and frame with the detached handle inside their outline." loading="lazy">
+          <figcaption><h3>For the trip home</h3><p>The frame lies in the plane of the first hoop. The handle unscrews, retracts and fits inside the opening.</p><a class="text-link" href="/assets/tennis-collector/packed.step" download>Download packed CAD (STEP)</a></figcaption>
+        </figure>
+      </div>
+      <aside class="dimensions" aria-label="Packed dimensions and next tests">
+        <div><p class="eyebrow">Packed size in CAD</p><p class="measurement">402 × 288 × 60 <small>mm</small></p></div>
+        <div><h3>What I’d test next</h3><p>First, I’d try the packed frame in my backpack and check how to secure the loose handle. On court, I’d test whether the hoops flex enough to admit a ball, retain it as the cage rolls and keep their spacing under load.</p></div>
+      </aside>
+    </section>
+    <details class="precedents">
+      <summary>Design references</summary>
+      <ul>
+        <li>Pivoting ribs · <a href="https://patents.google.com/patent/CN2711525Y/en">C. Chen, foldable lantern frame, Fig. 1</a></li>
+        <li>Curved travel stops · <a href="https://patents.google.com/patent/US20040019953A1/en">D. Galimant, foldable solar protection device, Fig. 5</a></li>
+        <li>Spring-loaded pin · <a href="https://www.jwwinco.com/en-us/products/product-family/Stainless-Steel/GN-817-Stainless-Steel-Indexing-Plungers-with-Multiple-Pin-Lengths-Lock-Out-or-Non-Lock-Out-Red-Knob">JW Winco, GN 817 indexing plunger</a></li>
+      </ul>
+    </details>
+  </div>
+</main>
+<footer class="wrap collector-footer"><a class="text-link" href="/#projects">← All projects</a><a class="text-link" href="#top">Back to top ↑</a></footer>
+</body>
+</html>

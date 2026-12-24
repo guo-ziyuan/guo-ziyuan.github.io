@@ -1,0 +1,83 @@
+.collector-hero, .fold-panel, .dimensions { background: #e6efeb; }
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+.collector-hero h1 {
+  margin-block: .75rem 1.2rem;
+  font-size: clamp(3.1rem, 5.9vw, 5.8rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.collector-hero .deck { max-width: 37ch; font-size: clamp(1.1rem, 1.65vw, 1.4rem); }
+.collector-hero .button { margin-top: 1.5rem; }
+.collector-hero img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.collector-hero figcaption { margin-top: .7rem; color: var(--muted); font-size: .85rem; }
+.case-body { max-width: 1120px; }
+.case-body > section { margin-top: clamp(3rem, 7vw, 6rem); }
+.case-body h2 { margin-block: .45rem 1rem; }
+.section-intro { max-width: 66ch; margin-bottom: 1.7rem; font-size: 1.08rem; }
+.practice {
+  display: grid;
+  grid-template-columns: minmax(12rem, .57fr) minmax(0, 1.43fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+.practice img { width: 100%; height: clamp(13rem, 24vw, 19rem); object-fit: cover; object-position: center 60%; border-radius: var(--radius); }
+.practice p { max-width: 63ch; margin-top: .75rem; }
+.mechanism-grid, .pose-grid, .dimensions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.8vw, 2rem); }
+.fold-panel { display: grid; align-content: space-between; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius); }
+.end-view { position: relative; width: min(100%, 18rem); aspect-ratio: 1; margin: 1rem auto; }
+.end-view::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border: 1px dashed #739386;
+  border-radius: 50%;
+}
+.end-view i { position: absolute; top: calc(50% - 2px); left: 4%; width: 92%; height: 4px; border-radius: 2px; background: var(--wire); transform: rotate(calc(0deg - var(--angle))); }
+.end-view::after { content: ""; position: absolute; width: .8rem; height: .8rem; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 3px solid #294239; border-radius: 50%; background: #e6efeb; }
+.fold-controls > div, .collector-footer { display: flex; justify-content: space-between; gap: 1rem; }
+.fold-controls label, .fold-controls output { font-weight: 650; }
+.fold-controls output { font-variant-numeric: tabular-nums; }
+.fold-controls input { display: block; margin: 0; width: 100%; height: 2rem; accent-color: #21654f; cursor: pointer; }
+.range-ends { color: var(--muted); font-size: .82rem; }
+.mechanism-notes { display: grid; gap: 1rem; }
+.mechanism-notes article {
+  display: grid;
+  grid-template-columns: minmax(4rem, .42fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+  background: white;
+  border-radius: var(--radius);
+}
+.mechanism-notes img { width: 100%; height: 9.5rem; object-fit: contain; }
+.mechanism-notes p, .pose-grid p, .dimensions h3 + p { margin-top: .5rem; }
+.pose-grid figure { display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pose-grid img { width: 100%; height: clamp(14rem, 28vw, 23rem); object-fit: contain; padding: 1.15rem; }
+.pose-grid figcaption { display: flex; flex-direction: column; flex: 1; padding: 1.25rem clamp(1rem, 2.2vw, 1.6rem); }
+.pose-grid a { margin-top: auto; padding-top: 1rem; align-self: start; }
+.dimensions { align-items: center; padding: clamp(1.3rem, 3vw, 2.3rem); border-radius: var(--radius); margin-top: 1.25rem; }
+.measurement { color: var(--ink); font-size: clamp(1.65rem, 3.1vw, 3rem); font-weight: 650; letter-spacing: -.04em; }
+.measurement small { font-size: .56em; }
+.precedents { margin-top: 2rem; }
+.precedents summary { width: fit-content; font-weight: 650; }
+.precedents a { text-decoration: underline; text-underline-offset: .2em; }
+.collector-footer { margin-top: 3rem; padding-block: 1.6rem; border-top: 1px solid var(--line); }
+@media (max-width: 52rem) {
+  .mechanism-grid { grid-template-columns: 1fr; }
+  .fold-panel { align-content: start; }
+  .dimensions { grid-template-columns: 1fr; }
+}
+@media (max-width: 42rem) {
+  .hero-layout, .pose-grid { grid-template-columns: 1fr; }
+  .hero-layout { padding-block: 2.7rem 2rem; gap: 2rem; }
+  .collector-hero figure { max-width: 28rem; }
+  .practice { grid-template-columns: 1fr; }
+  .practice img { height: 16rem; object-position: center 58%; }
+  .mechanism-notes article { grid-template-columns: minmax(4rem, .35fr) minmax(0, 1fr); }
+}

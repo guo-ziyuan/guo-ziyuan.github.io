@@ -111,6 +111,14 @@
 
 .home-card-ipong img { object-position: 39% 51%; }
 .home-card-tennis img { object-position: 63% center; }
+.collector-entry { grid-column: 1 / -1; }
+.home-card-collector { --card-tint: #e6efeb; }
+.home-card-collector .home-card-media img {
+  padding: 1rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  mask-image: none;
+}
 
 @media (max-width: 55rem) {
   .home-intro { gap: 2rem; }
