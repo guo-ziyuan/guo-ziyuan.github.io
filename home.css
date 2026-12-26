@@ -111,12 +111,24 @@
 
 .home-card-ipong img { object-position: 39% 51%; }
 .home-card-tennis img { object-position: 63% center; }
-.collector-entry { grid-column: 1 / -1; }
 .home-card-collector { --card-tint: #e6efeb; }
 .home-card-collector .home-card-media img {
   padding: 1rem;
   object-fit: contain;
   mix-blend-mode: multiply;
+  mask-image: none;
+}
+
+.home-card-thrive { --card-tint: #e7effa; }
+.home-card-thrive .home-card-media {
+  margin: 1.4rem 1rem 0 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: .9rem .9rem 0 0;
+  box-shadow: 0 .4rem 1rem #20324c26;
+}
+.home-card-thrive .home-card-media img {
+  object-position: center top;
   mask-image: none;
 }
 
