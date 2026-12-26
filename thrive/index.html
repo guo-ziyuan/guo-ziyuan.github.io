@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>THRIVE | Ziyuan Guo</title>
-  <meta name="description" content="Try THRIVE, a mobile UX prototype for people living with chronic conditions. Explore daily check-ins, exercise search and nutrition guidance.">
+  <meta name="description" content="Follow THRIVE from the first check-in sketches to six usability sessions and a working Figma prototype for exercise and nutrition.">
   <meta name="theme-color" content="#e7effa">
   <meta property="og:title" content="THRIVE | Ziyuan Guo">
   <meta property="og:image" content="https://guo-ziyuan.github.io/assets/thrive/home.png">
   <link rel="canonical" href="https://guo-ziyuan.github.io/thrive/">
   <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=site-nav">
-  <link rel="stylesheet" href="thrive.css">
+  <link rel="stylesheet" href="thrive.css?v=case-study">
+  <script src="thrive.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header case-header">
     <div class="wrap project-header">
@@ -26,30 +27,296 @@
     </div>
   </header>
 
-  <main id="main" class="wrap thrive-project">
-    <div class="thrive-intro">
-      <p class="eyebrow">UX design / Mobile prototype</p>
-      <h1>THRIVE</h1>
-      <p class="thrive-deck">How can an exercise plan fit the way someone feels today?</p>
-      <p>We designed THRIVE for people living with chronic conditions. A daily check-in sits alongside the day’s workout and nutrition plan, so people can review them together.</p>
-      <a class="button primary" href="#prototype">Try the prototype <span aria-hidden="true">↓</span></a>
-    </div>
+  <main id="main">
+    <section class="proposal" aria-labelledby="thrive-title">
+      <div class="wrap proposal-layout">
+        <div class="proposal-copy">
+          <p class="eyebrow">UX design / Mobile health</p>
+          <h1 id="thrive-title">THRIVE</h1>
+          <p class="question">What does “exercise more” mean on a low-energy day?</p>
+          <p>We designed THRIVE for people living with chronic conditions. It pairs daily meal suggestions with a workout that adjusts to reported fatigue.</p>
+          <div class="actions">
+            <a class="button primary" href="#prototype">Try the prototype <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://convivial-presentations-672003.framer.app/m2">Project proposal <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="phones">
+          <div class="phone phone-home">
+            <img src="/assets/thrive/home.png" width="402" height="1570" alt="THRIVE Home with a daily check-in and a scheduled workout" fetchpriority="high">
+          </div>
+          <div class="phone phone-meal">
+            <img src="/assets/thrive/final-nutrition.webp" width="402" height="1044" alt="Nutrition screen with a meal carousel and recipe links">
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="thrive-player" id="prototype" aria-labelledby="prototype-title">
-      <div class="player-heading">
-        <h2 id="prototype-title">Interactive prototype</h2>
+    <dl class="wrap credits">
+      <div><dt>My contribution</dt><dd>Early wireframes and analysis of two usability sessions</dd></div>
+      <div><dt>Project team</dt><dd>Ziyuan Guo, Kayleen Kim and Shadrack William Kyei</dd></div>
+    </dl>
+
+    <section class="wrap chapter wireframes" aria-labelledby="flow-title" data-switcher>
+      <div class="chapter-heading">
+        <div>
+          <p class="eyebrow">Low-fidelity prototype</p>
+          <h2 id="flow-title">From check-in to workout</h2>
+        </div>
+        <div class="choices" role="group" aria-label="Wireframe version" hidden>
+          <button type="button" aria-controls="team" aria-pressed="true">Team flow</button>
+          <button type="button" aria-controls="draft" aria-pressed="false">My first draft</button>
+        </div>
+      </div>
+      <div id="team" data-panel role="group" aria-label="Team flow">
+        <p class="intro">We combined three drafts into one flow. After logging their symptoms, people could see how their workout would change.</p>
+        <ol class="flow">
+          <li>
+            <figure>
+              <a class="screen-link" href="/assets/thrive/wire-home.webp" aria-label="Enlarge Dashboard with a daily check-in above the scheduled workout">
+                <img src="/assets/thrive/wire-home.webp" alt="Dashboard with a daily check-in above the scheduled workout" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Start on Home</strong>Check in before starting a workout.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="screen-link long-form" href="/assets/thrive/wire-checkin.webp" aria-label="Enlarge Check-in form with pain and fatigue sliders and a symptom list">
+                <img src="/assets/thrive/wire-checkin.webp" alt="Check-in form with pain and fatigue sliders and a symptom list" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Describe the day</strong>Rate pain and fatigue, then select symptoms.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="screen-link" href="/assets/thrive/wire-confirm.webp" aria-label="Enlarge Confirmation recommending a lower intensity workout after a high fatigue rating">
+                <img src="/assets/thrive/wire-confirm.webp" alt="Confirmation recommending a lower intensity workout after a high fatigue rating" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>See what changed</strong>High fatigue prompts a lighter workout.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div id="draft" data-panel role="group" aria-label="My first draft">
+        <p class="intro">I started with a condition picker and a daily log. The first draft left it unclear how those answers would affect the workout.</p>
+        <ol class="flow">
+          <li>
+            <figure>
+              <a class="screen-link" href="/assets/thrive/early-condition.webp" aria-label="Enlarge Condition picker in the first draft">
+                <img src="/assets/thrive/early-condition.webp" alt="Condition picker in the first draft" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Set up a profile</strong>Choose relevant health conditions.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="screen-link" href="/assets/thrive/personal-draft.webp" aria-label="Enlarge Early dashboard with a walk and seated exercises">
+                <img src="/assets/thrive/personal-draft.webp" alt="Early dashboard with a walk and seated exercises" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Review the plan</strong>See a walk and chair exercises on Home.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="screen-link" href="/assets/thrive/early-checkin.webp" aria-label="Enlarge Early symptom log with blood pressure fields and an energy slider">
+                <img src="/assets/thrive/early-checkin.webp" alt="Early symptom log with blood pressure fields and an energy slider" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Log symptoms</strong>Record energy, mood and a short note.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="references">
+        <a class="text-link" href="https://convivial-presentations-672003.framer.app/m4">Explore the wireframes <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="beta" aria-labelledby="beta-title">
+      <div class="wrap chapter beta-layout">
+        <div class="beta-copy">
+          <p class="eyebrow">Visual design / Beta</p>
+          <h2 id="beta-title">A quicker first step</h2>
+          <p>We moved the first question onto Home so people could start a check-in with one tap.</p>
+          <div class="palette" role="group" aria-label="THRIVE color palette">
+            <span style="--swatch: #17191D">Base</span>
+            <span style="--swatch: #2B3038">Cards</span>
+            <span style="--swatch: #1976D3">Actions</span>
+            <span style="--swatch: #A0EBA8">Accent</span>
+          </div>
+          <div class="references">
+            <a class="text-link" href="https://convivial-presentations-672003.framer.app/m3">Style guide <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://convivial-presentations-672003.framer.app/m5">Beta release <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="beta-detail">
+          <a class="screen-link mood" href="/assets/thrive/beta-home.webp" aria-label="Enlarge Beta check-in card with four mood buttons">
+            <img src="/assets/thrive/beta-home.webp" alt="Beta check-in card with four mood buttons" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Four responses replace the Start button.</figcaption>
+        </figure>
+        <figure class="beta-detail">
+          <a class="screen-link symptoms" href="/assets/thrive/beta-checkin.webp" aria-label="Enlarge Beta symptom picker with six illustrated choices">
+            <img src="/assets/thrive/beta-checkin.webp" alt="Beta symptom picker with six illustrated choices" loading="lazy" decoding="async">
+          </a>
+          <figcaption>A grid replaces the list of symptoms.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap chapter testing" aria-labelledby="testing-title">
+      <div>
+        <p class="eyebrow">Usability testing</p>
+        <h2 id="testing-title">The missing filter</h2>
+        <p>All six participants in our unmoderated UserTesting study wanted to filter workouts by health condition. We asked about their health during setup, then left it out of search.</p>
+        <blockquote>
+          <p>“I gave it a low rate because I couldn't filter specific health conditions.”</p>
+          <cite>Participant 5</cite>
+        </blockquote>
+        <a class="text-link" href="https://convivial-presentations-672003.framer.app/m6">Usability testing report <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="task-chart">
+        <figcaption>
+          <h3>Time on task</h3>
+          <p>Four tasks from the two sessions I analyzed</p>
+        </figcaption>
+        <div class="legend" aria-hidden="true"><span>Participant 1</span><span>Participant 2</span></div>
+        <dl>
+          <div>
+            <dt>Onboarding and setup</dt>
+            <dd>
+              <span class="time" style="--seconds: 116"><span class="visually-hidden">Participant 1 </span>116s</span>
+              <span class="time" style="--seconds: 127"><span class="visually-hidden">Participant 2 </span>127s</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Home and check-in</dt>
+            <dd>
+              <span class="time" style="--seconds: 46"><span class="visually-hidden">Participant 1 </span>46s</span>
+              <span class="time" style="--seconds: 28"><span class="visually-hidden">Participant 2 </span>28s</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Workout or recipe</dt>
+            <dd>
+              <span class="time" style="--seconds: 31"><span class="visually-hidden">Participant 1 </span>31s</span>
+              <span class="time" style="--seconds: 63"><span class="visually-hidden">Participant 2 </span>63s</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Search and filter</dt>
+            <dd>
+              <span class="time" style="--seconds: 27"><span class="visually-hidden">Participant 1 </span>27s</span>
+              <span class="time" style="--seconds: 53"><span class="visually-hidden">Participant 2 </span>53s</span>
+            </dd>
+          </div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="revisions" aria-labelledby="revision-title" data-switcher>
+      <div class="wrap chapter">
+        <div class="chapter-heading">
+          <div>
+            <p class="eyebrow">Final revisions</p>
+            <h2 id="revision-title">What changed after testing</h2>
+          </div>
+          <a class="text-link" href="https://convivial-presentations-672003.framer.app/m7">Iteration report <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="comparison">
+          <div class="choices" role="group" aria-label="Compare screens by feature" hidden>
+            <button type="button" aria-controls="filters" aria-pressed="true">Workout search</button>
+            <button type="button" aria-controls="schedule" aria-pressed="false">Daily plan</button>
+            <button type="button" aria-controls="setup" aria-pressed="false">Onboarding</button>
+            <button type="button" aria-controls="progress" aria-pressed="false">Progress</button>
+          </div>
+          <div id="filters" class="revision" data-panel role="group" aria-label="Workout search">
+            <p>We added four health options to the workout filters and collapsed the time controls to make room.</p>
+            <figure>
+              <span class="version">Before</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/beta-filter.webp" aria-label="Enlarge Exercise filters for duration and time of day">
+                <img src="/assets/thrive/beta-filter.webp" alt="Exercise filters for duration and time of day" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Duration and time of day took up two full sections.</figcaption>
+            </figure>
+            <figure>
+              <span class="version">Final</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/final-filter.webp" aria-label="Enlarge Health filters including joint protection and seated options">
+                <img src="/assets/thrive/final-filter.webp" alt="Health filters including joint protection and seated options" loading="lazy" decoding="async">
+              </a>
+              <figcaption>People can choose seated exercises or joint protection.</figcaption>
+            </figure>
+          </div>
+          <div id="schedule" class="revision" data-panel role="group" aria-label="Daily plan">
+            <p>After checking in, people wanted to know what to do next. We put the workout adjustment on Home.</p>
+            <figure>
+              <span class="version">Before</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/beta-home.webp" aria-label="Enlarge Early home screen with a general workout recommendation">
+                <img src="/assets/thrive/beta-home.webp" alt="Early home screen with a general workout recommendation" loading="lazy" decoding="async">
+              </a>
+              <figcaption>The recommendation gave no reason for the workout.</figcaption>
+            </figure>
+            <figure>
+              <span class="version">Final</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/final-after.webp" aria-label="Enlarge Completed check-in with the reason for the change and a workout checkbox">
+                <img src="/assets/thrive/final-after.webp" alt="Completed check-in with the reason for the change and a workout checkbox" loading="lazy" decoding="async">
+              </a>
+              <figcaption>The plan explains the change in intensity and marks completed tasks.</figcaption>
+            </figure>
+          </div>
+          <div id="setup" class="revision" data-panel role="group" aria-label="Onboarding">
+            <p>The app suggested meals, yet it never asked about food allergies. We added that question during setup.</p>
+            <figure>
+              <span class="version">Before</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/beta-onboarding.webp" aria-label="Enlarge Earlier setup form asking for a condition and medication">
+                <img src="/assets/thrive/beta-onboarding.webp" alt="Earlier setup form asking for a condition and medication" loading="lazy" decoding="async">
+              </a>
+              <figcaption>The form appeared to accept one condition and one medication.</figcaption>
+            </figure>
+            <figure>
+              <span class="version">Final</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/final-onboarding.webp" aria-label="Enlarge Revised setup with larger fields for multiple conditions and a food allergy field">
+                <img src="/assets/thrive/final-onboarding.webp" alt="Revised setup with larger fields for multiple conditions and a food allergy field" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Larger fields allow multiple entries, with room to list allergies.</figcaption>
+            </figure>
+          </div>
+          <div id="progress" class="revision" data-panel role="group" aria-label="Progress">
+            <p>Participants mixed up the ongoing program and the weekly recap. We grouped today’s workout with the program.</p>
+            <figure>
+              <span class="version">Before</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/beta-progress.webp" aria-label="Enlarge Weekly summary above the scheduled workout">
+                <img src="/assets/thrive/beta-progress.webp" alt="Weekly summary above the scheduled workout" loading="lazy" decoding="async">
+              </a>
+              <figcaption>The weekly summary separated the program from today’s workout.</figcaption>
+            </figure>
+            <figure>
+              <span class="version">Final</span>
+              <a class="screen-link comparison-shot" href="/assets/thrive/final-progress.webp" aria-label="Enlarge Workout inside the current program with a streak in the header">
+                <img src="/assets/thrive/final-progress.webp" alt="Workout inside the current program with a streak in the header" loading="lazy" decoding="async">
+              </a>
+              <figcaption>The current plan comes first. A streak at the top marks consistency.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter prototype" id="prototype" aria-labelledby="prototype-title">
+      <div>
+        <p class="eyebrow">Interactive prototype</p>
+        <h2 id="prototype-title">Try THRIVE</h2>
+        <p>Choose <strong>Get Started</strong> and follow the sample profile to Home. Submit a check-in, then return to the dashboard to see how the workout changes.</p>
         <a class="text-link" href="https://www.figma.com/proto/9WKWqjeLq0ShD3UEd0zGEQ/UXPROTO-PROJ?page-id=647-166&amp;node-id=647-1350&amp;starting-point-node-id=647%3A1350&amp;scaling=scale-down">Open in Figma <span aria-hidden="true">↗</span></a>
       </div>
-      <iframe title="THRIVE final interactive prototype, starting at the welcome screen" src="https://embed.figma.com/proto/9WKWqjeLq0ShD3UEd0zGEQ/UXPROTO-PROJ?page-id=647-166&amp;node-id=647-1350&amp;starting-point-node-id=647%3A1350&amp;scaling=scale-down&amp;embed-host=ziyuan-portfolio" width="600" height="700" allowfullscreen></iframe>
-      <p class="player-hint">Select <strong>Get Started</strong> on the welcome screen. From Home, try a daily check-in or look for a workout.</p>
-    </section>
-
-    <section class="thrive-process" aria-labelledby="process-title">
-      <h2 id="process-title">What changed after testing</h2>
-      <p>Across six usability sessions, participants expected the health information they shared during onboarding to shape exercise search. In the final revision, we added health-related filters to help people find a suitable workout.</p>
-      <a class="text-link" href="https://convivial-presentations-672003.framer.app/m7">Read the testing findings and revisions <span aria-hidden="true">↗</span></a>
-      <p class="team-credit"><strong>Project team</strong><br>Ziyuan Guo, Kayleen Kim and Shadrack William Kyei</p>
+      <iframe loading="lazy" title="THRIVE final interactive prototype, starting at the welcome screen" src="https://embed.figma.com/proto/9WKWqjeLq0ShD3UEd0zGEQ/UXPROTO-PROJ?page-id=647-166&amp;node-id=647-1350&amp;starting-point-node-id=647%3A1350&amp;scaling=scale-down&amp;embed-host=ziyuan-portfolio" width="600" height="700" allowfullscreen></iframe>
     </section>
   </main>
+  <footer class="wrap">
+    <a class="project-brand" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+  <dialog class="screen-viewer" aria-label="Full screen preview">
+    <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <img alt="">
+  </dialog>
 </body>
 </html>
