@@ -11,8 +11,8 @@
   <link rel="canonical" href="https://guo-ziyuan.github.io/thrive/">
   <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=site-nav">
-  <link rel="stylesheet" href="thrive.css?v=spacing">
-  <script src="thrive.js?v=feedback" defer></script>
+  <link rel="stylesheet" href="thrive.css?v=topics">
+  <script src="thrive.js?v=topics" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -232,7 +232,7 @@
       </figure>
     </section>
 
-    <section class="revisions" id="feedback" aria-labelledby="revision-title">
+    <section class="revisions" id="feedback" aria-labelledby="revision-title" data-switcher>
       <div class="wrap chapter">
         <div class="chapter-heading">
           <div>
@@ -241,14 +241,21 @@
           </div>
           <a class="text-link" href="https://convivial-presentations-672003.framer.app/m7">Iteration report <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="intro">One finding from each session. Select <strong>Compare</strong> to see both versions or open an image for the full screen.</p>
-        <div class="findings">
+        <div class="choices" role="group" aria-label="Browse feedback by topic" hidden>
+          <button type="button" aria-controls="schedule" aria-pressed="true">Daily plan</button>
+          <button type="button" aria-controls="symptoms" aria-pressed="false">Check-in</button>
+          <button type="button" aria-controls="progress" aria-pressed="false">Progress</button>
+          <button type="button" aria-controls="profile" aria-pressed="false">Profile</button>
+          <button type="button" aria-controls="filters" aria-pressed="false">Search</button>
+          <button type="button" aria-controls="setup" aria-pressed="false">Onboarding</button>
+        </div>
+        <div class="findings" aria-live="polite">
           <article class="revision" id="schedule" aria-labelledby="title-schedule">
-            <div class="revision-heading">
-              <h3 id="title-schedule"><span class="person"><span class="visually-hidden">Participant </span><span aria-hidden="true">P</span>1</span> Daily plan</h3>
-              <a class="compare-link" href="/assets/thrive/beta-home.webp" aria-label="Compare daily plan before and after">Compare <span aria-hidden="true">↔</span></a>
+            <div class="revision-copy">
+              <h3 id="title-schedule">Participant 1 <span>Daily plan</span></h3>
+              <p class="feedback">Wanted a checklist to see what was left to do.</p>
+              <a class="compare-link" href="/assets/thrive/beta-home.webp" aria-label="Compare daily plan before and after">Compare before &amp; after <span aria-hidden="true">↔</span></a>
             </div>
-            <p class="feedback">Wanted a checklist to see what was left to do after checking in.</p>
             <figure class="before" hidden>
               <a class="screen-link" href="/assets/thrive/beta-home.webp" aria-label="Enlarge Home with a workout and meal recommendation but no checklist">
                 <img src="/assets/thrive/beta-home.webp" alt="Home with a workout and meal recommendation but no checklist" loading="lazy" decoding="async">
@@ -263,11 +270,11 @@
             </figure>
           </article>
           <article class="revision" id="symptoms" aria-labelledby="title-symptoms">
-            <div class="revision-heading">
-              <h3 id="title-symptoms"><span class="person"><span class="visually-hidden">Participant </span><span aria-hidden="true">P</span>2</span> Daily check-in</h3>
-              <a class="compare-link" href="/assets/thrive/beta-checkin.webp" aria-label="Compare daily check-in before and after">Compare <span aria-hidden="true">↔</span></a>
+            <div class="revision-copy">
+              <h3 id="title-symptoms">Participant 2 <span>Daily check-in</span></h3>
+              <p class="feedback">Wanted workout advice to account for menstrual symptoms.</p>
+              <a class="compare-link" href="/assets/thrive/beta-checkin.webp" aria-label="Compare daily check-in before and after">Compare before &amp; after <span aria-hidden="true">↔</span></a>
             </div>
-            <p class="feedback">Wanted workout advice to account for menstrual symptoms.</p>
             <figure class="before" hidden>
               <a class="screen-link" href="/assets/thrive/beta-checkin.webp" aria-label="Enlarge Daily check-in with None of the Above in the last symptom slot">
                 <img src="/assets/thrive/beta-checkin.webp" alt="Daily check-in with None of the Above in the last symptom slot" loading="lazy" decoding="async">
@@ -278,15 +285,15 @@
               <a class="screen-link" href="/assets/thrive/final-checkin.webp" aria-label="Enlarge Daily check-in with abdominal cramps in the last slot and None above the grid">
                 <img src="/assets/thrive/final-checkin.webp" alt="Daily check-in with abdominal cramps in the last slot and None above the grid" loading="lazy" decoding="async">
               </a>
-              <figcaption>We added abdominal cramps to the symptom list and moved “None” above the grid.</figcaption>
+              <figcaption>People can now log abdominal cramps during check-in.</figcaption>
             </figure>
           </article>
           <article class="revision" id="progress" aria-labelledby="title-progress">
-            <div class="revision-heading">
-              <h3 id="title-progress"><span class="person"><span class="visually-hidden">Participant </span><span aria-hidden="true">P</span>3</span> Progress</h3>
-              <a class="compare-link" href="/assets/thrive/beta-progress.webp" aria-label="Compare progress before and after">Compare <span aria-hidden="true">↔</span></a>
+            <div class="revision-copy">
+              <h3 id="title-progress">Participant 3 <span>Progress</span></h3>
+              <p class="feedback">Wanted to see the streak right away for motivation.</p>
+              <a class="compare-link" href="/assets/thrive/beta-progress.webp" aria-label="Compare progress before and after">Compare before &amp; after <span aria-hidden="true">↔</span></a>
             </div>
-            <p class="feedback">Found the streak motivating and wanted to see it right away.</p>
             <figure class="before" hidden>
               <a class="screen-link" href="/assets/thrive/beta-progress.webp" aria-label="Enlarge Streak Days in the bottom right of the Weekly Summary">
                 <img src="/assets/thrive/beta-progress.webp" alt="Streak Days in the bottom right of the Weekly Summary" loading="lazy" decoding="async">
@@ -301,11 +308,11 @@
             </figure>
           </article>
           <article class="revision" id="profile" aria-labelledby="title-profile">
-            <div class="revision-heading">
-              <h3 id="title-profile"><span class="person"><span class="visually-hidden">Participant </span><span aria-hidden="true">P</span>4</span> Profile settings</h3>
-              <a class="compare-link" href="/assets/thrive/beta-profile.webp" aria-label="Compare profile settings before and after">Compare <span aria-hidden="true">↔</span></a>
+            <div class="revision-copy">
+              <h3 id="title-profile">Participant 4 <span>Profile settings</span></h3>
+              <p class="feedback">Had trouble finding Settings on the profile page.</p>
+              <a class="compare-link" href="/assets/thrive/beta-profile.webp" aria-label="Compare profile settings before and after">Compare before &amp; after <span aria-hidden="true">↔</span></a>
             </div>
-            <p class="feedback">Looked for Settings on the profile and found only individual controls.</p>
             <figure class="before" hidden>
               <a class="screen-link" href="/assets/thrive/beta-profile.webp" aria-label="Enlarge Profile header with a small pencil icon on the avatar">
                 <img src="/assets/thrive/beta-profile.webp" alt="Profile header with a small pencil icon on the avatar" loading="lazy" decoding="async">
@@ -320,11 +327,11 @@
             </figure>
           </article>
           <article class="revision" id="filters" aria-labelledby="title-filters">
-            <div class="revision-heading">
-              <h3 id="title-filters"><span class="person"><span class="visually-hidden">Participant </span><span aria-hidden="true">P</span>5</span> Workout search</h3>
-              <a class="compare-link" href="/assets/thrive/beta-filter.webp" aria-label="Compare workout search before and after">Compare <span aria-hidden="true">↔</span></a>
+            <div class="revision-copy">
+              <h3 id="title-filters">Participant 5 <span>Workout search</span></h3>
+              <p class="feedback">Couldn’t filter workouts by health needs.</p>
+              <a class="compare-link" href="/assets/thrive/beta-filter.webp" aria-label="Compare workout search before and after">Compare before &amp; after <span aria-hidden="true">↔</span></a>
             </div>
-            <p class="feedback">Found the filters easily but couldn’t narrow workouts by health needs.</p>
             <figure class="before" hidden>
               <a class="screen-link" href="/assets/thrive/beta-filter.webp" aria-label="Enlarge Exercise filters for duration and time of day">
                 <img src="/assets/thrive/beta-filter.webp" alt="Exercise filters for duration and time of day" loading="lazy" decoding="async">
@@ -335,15 +342,15 @@
               <a class="screen-link" href="/assets/thrive/final-filter.webp" aria-label="Enlarge Health restriction filters including joint protection and seated options">
                 <img src="/assets/thrive/final-filter.webp" alt="Health restriction filters including joint protection and seated options" loading="lazy" decoding="async">
               </a>
-              <figcaption>We added four health filters, including joint protection and seated exercises.</figcaption>
+              <figcaption>Four new filters include joint protection and seated exercises.</figcaption>
             </figure>
           </article>
           <article class="revision" id="setup" aria-labelledby="title-setup">
-            <div class="revision-heading">
-              <h3 id="title-setup"><span class="person"><span class="visually-hidden">Participant </span><span aria-hidden="true">P</span>6</span> Onboarding</h3>
-              <a class="compare-link" href="/assets/thrive/beta-onboarding.webp" aria-label="Compare onboarding before and after">Compare <span aria-hidden="true">↔</span></a>
+            <div class="revision-copy">
+              <h3 id="title-setup">Participant 6 <span>Onboarding</span></h3>
+              <p class="feedback">Wanted to list food allergies before seeing meal ideas.</p>
+              <a class="compare-link" href="/assets/thrive/beta-onboarding.webp" aria-label="Compare onboarding before and after">Compare before &amp; after <span aria-hidden="true">↔</span></a>
             </div>
-            <p class="feedback">Wanted to enter food allergies before getting meal suggestions.</p>
             <figure class="before" hidden>
               <a class="screen-link" href="/assets/thrive/beta-onboarding.webp" aria-label="Enlarge Setup form asking only about a condition and current medication">
                 <img src="/assets/thrive/beta-onboarding.webp" alt="Setup form asking only about a condition and current medication" loading="lazy" decoding="async">

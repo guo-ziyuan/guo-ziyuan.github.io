@@ -1,7 +1,7 @@
 // Keep every comparison readable when scripts are unavailable.
 for (const section of document.querySelectorAll('[data-switcher]')) {
   const controls = section.querySelector('.choices');
-  const buttons = controls.querySelectorAll('button');
+  const buttons = Array.from(controls.querySelectorAll('button'));
   function selectPanel(selected) {
     for (const button of buttons) {
       const panel = document.getElementById(button.getAttribute('aria-controls'));
@@ -13,7 +13,18 @@ for (const section of document.querySelectorAll('[data-switcher]')) {
   for (const button of buttons) {
     button.addEventListener('click', () => selectPanel(button));
   }
-  selectPanel(controls.querySelector('[aria-pressed="true"]'));
+  // Keep direct links to individual findings and wireframe versions usable.
+  function linkedButton() {
+    return buttons.find(button => button.getAttribute('aria-controls') === location.hash.slice(1));
+  }
+  selectPanel(linkedButton() || controls.querySelector('[aria-pressed="true"]'));
+  window.addEventListener('hashchange', () => {
+    const button = linkedButton();
+    if (button) {
+      selectPanel(button);
+      controls.scrollIntoView({ block: 'start' });
+    }
+  });
   controls.hidden = false;
 }
 

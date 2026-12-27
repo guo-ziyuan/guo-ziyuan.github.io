@@ -283,56 +283,57 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Six findings and their corresponding changes. The crops and highlights
    use coordinates from the original 402 px wide screens. */
 .revisions { background: #edf3fc; }
-.revisions .intro { max-width: none; }
+.revisions .choices {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 1.75rem;
+  background: #ffffffb3;
+}
+.revisions .choices button { min-height: 2.75rem; padding-inline: 1rem; }
+.revisions .choices button[aria-pressed="false"]:hover { background: #e2ecfc; }
 .findings {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.6rem clamp(1.25rem, 2.75vw, 2.75rem);
-  margin-top: 2rem;
+  gap: 3rem;
+  margin-top: clamp(2rem, 3.6vw, 3.5rem);
 }
 .revision {
   display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  align-content: start;
-}
-.revision-heading, .revision-heading h3, .compare-viewer h3, .compare-viewer form {
-  display: flex;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: .65rem;
+  gap: clamp(2rem, 6vw, 6rem);
+  --height: 236;
 }
-.revision-heading, .compare-viewer form { justify-content: space-between; }
-.revision-heading h3 { font-size: clamp(1.05rem, 1.55vw, 1.32rem); }
-.person {
-  display: inline-grid;
-  place-items: center;
-  grid-auto-flow: column;
-  gap: 0;
-  flex: none;
-  width: 2.4rem;
-  height: 2.4rem;
-  justify-content: center;
-  border-radius: 50%;
-  font: 650 .94rem/1 var(--mono);
+.choices:not([hidden]) + .findings h3 span { display: none; }
+.revision-copy h3 {
+  font-size: 1rem;
   letter-spacing: 0;
-  color: #164d90;
-  background: #d1e3ff;
+  color: #1a5291;
+}
+.feedback {
+  max-width: 31ch;
+  margin: .9rem 0 1.5rem;
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  font-weight: 540;
+  color: var(--ink);
+  text-wrap: pretty;
 }
 .compare-link {
   display: inline-flex;
   align-items: center;
-  gap: .32rem;
+  gap: .65rem;
   color: #1a5291;
-  font-size: .87rem;
+  background: white;
+  font-size: .93rem;
   font-weight: 620;
-  padding-block: .6rem;
-  line-height: 1.2;
+  padding: .7rem 1rem;
+  border-radius: .65rem;
 }
 .compare-link span { font-size: 1.2rem; line-height: 1; }
-.compare-link:hover { text-decoration: underline; text-underline-offset: .24em; }
-.feedback { margin: .65rem 0 1rem; line-height: 1.45; color: #35475f; }
-.revision figure { align-self: start; }
+.compare-link:hover { background: var(--ink); color: white; }
+.revision .after { width: min(100%, 26rem); justify-self: center; }
+.revision figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
 .after figcaption {
   position: relative;
   color: var(--ink);
@@ -340,15 +341,14 @@ html:has(dialog[open]) { overflow: hidden; }
   font-weight: 530;
 }
 .after figcaption::before {
-  content: "↳";
+  content: "↳" / "";
   position: absolute;
   left: 0;
   top: -.19rem;
   color: #117056;
   font: bold 1.35rem/1.2 system-ui, sans-serif;
 }
-.findings figcaption, .pair figcaption { margin-top: .85rem; }
-.revision { --height: 236; }
+.pair figcaption { margin-top: .85rem; }
 .findings .screen-link, .pair .screen-link {
   aspect-ratio: 402 / var(--height);
   background: #17191d;
@@ -396,7 +396,16 @@ html:has(dialog[open]) { overflow: hidden; }
   --beta: 211; --final: 134; --expanded: 380;
 }
 .compare-viewer { width: min(94vw, 54rem); color: var(--ink); }
-.compare-viewer form { padding: .85rem 1.5rem; z-index: 1; }
+.compare-viewer form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: .65rem;
+  padding: .85rem 1.5rem;
+  z-index: 1;
+}
+.revision-copy h3 span::before, .compare-viewer h3 span::before { content: "· "; }
 .compare-viewer form button { white-space: nowrap; }
 #compare-feedback { padding: 1rem 1.5rem 0; }
 .pair {
@@ -428,7 +437,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .palette { max-width: 22rem; }
   .testing { gap: 1.6rem; }
   .task-chart dl div { grid-template-columns: 1fr; gap: .2rem; }
-  .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .revisions .choices { width: 100%; }
+  .revisions .choices button { padding-inline: .35rem; }
 }
 @media (max-width: 48rem) {
   .proposal-layout, .testing, .prototype { grid-template-columns: 1fr; }
@@ -450,13 +460,27 @@ html:has(dialog[open]) { overflow: hidden; }
   .prototype { gap: 1.4rem; }
 }
 @media (max-width: 40rem) {
-  .findings { grid-template-columns: 1fr; gap: 1.85rem; }
-  .revision-heading h3 { font-size: 1.2rem; }
-  .revision .screen-link { width: 100%; }
+  .revisions .chapter-heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .8rem .45rem;
+    align-items: center;
+  }
+  .revisions .chapter-heading > div { display: contents; }
+  .revisions .chapter-heading .eyebrow { margin: 0; }
+  .revisions .chapter-heading .text-link { grid-row: 1; grid-column: 2; margin: 0; }
+  .revisions h2 { grid-column: 1 / -1; }
+  .revisions .choices { grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
+  .revision { grid-template-columns: 1fr; gap: 1.5rem; }
+  .revision .after { justify-self: start; }
+  .feedback { margin: .65rem 0 1rem; }
+}
+@media (max-width: 30rem) {
+  .compare-viewer h3 span { display: block; margin-top: .3rem; font-size: .9rem; color: var(--muted); }
+  .compare-viewer h3 span::before { content: none; }
 }
 @media (max-width: 22rem) {
-  .revision-heading h3, .compare-viewer h3 { font-size: 1rem; gap: .45rem; }
-  .compare-link { font-size: .8rem; }
+  .revisions .choices button { font-size: .82rem; padding-inline: .1rem; }
 }
 @media (max-width: 35rem) {
   .flow { grid-template-columns: 1fr; gap: 1.5rem; }
