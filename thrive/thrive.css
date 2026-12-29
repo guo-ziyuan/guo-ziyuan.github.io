@@ -49,7 +49,7 @@ figcaption { font-size: .94rem; line-height: 1.45; color: var(--muted); }
 .proposal-link { display: inline-block; margin-top: 1.8rem; }
 .prototype {
   width: min(100%, 20rem);
-  width: min(100%, clamp(15rem, calc((100svh - 11.25rem) * 402 / 874), 20rem));
+  width: min(100%, clamp(15rem, calc((100svh - 11.75rem) * 402 / 874), 20rem));
   justify-self: center;
   text-align: center;
   scroll-margin-top: 5rem;
@@ -60,27 +60,79 @@ figcaption { font-size: .94rem; line-height: 1.45; color: var(--muted); }
   font-size: .875rem;
   font-weight: 650;
 }
+.prototype-label span {
+  display: inline-block;
+  margin-inline-start: .15em;
+  animation: point-to-prototype 1.3s ease-in-out .35s 3;
+}
+@keyframes point-to-prototype {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(.23em); }
+}
 .prototype-screen {
-  position: relative;
+  --stage-inset: 64px;
   container-type: inline-size;
+  position: relative;
   aspect-ratio: 402 / 874;
-  overflow: hidden;
-  border-radius: 9% / 4.14%;
-  box-shadow: 0 18px 42px -16px #14285166;
-  background: #17191d;
+  margin-bottom: calc(var(--stage-inset) - 16px);
+  filter: drop-shadow(0 14px 18px #14285130);
 }
 .prototype-screen iframe {
-  /* Figma renders the 402px screen at 100% inside a fixed viewport.
-     Scale and clip that viewport so only the phone screen is visible. */
+  /* The iframe includes Figma's stage insets and the native transport controls.
+     Clip to the app screen and toolbar so both keep their original hit areas. */
+  --screen-top: var(--stage-inset);
+  --screen-bottom: calc(100% - var(--stage-inset));
+  --screen-left: calc(50% - 50cqw);
+  --screen-right: calc(50% + 50cqw);
+  --controls-left: calc(50% - 37.5px);
+  --controls-right: calc(50% + 37.5px);
+  --controls-top: calc(100% - 40px);
+  --controls-bottom: calc(100% - 16px);
   position: absolute;
-  top: 50%;
+  top: calc(-1 * var(--stage-inset));
   left: 50%;
-  transform: translate(-50%, -50%) scale(tan(atan2(100cqw, 402px)));
+  width: calc(110% + 96px);
+  height: calc(100% + 2 * var(--stage-inset));
+  transform: translateX(-50%);
   border: 0;
+  clip-path: polygon(
+    var(--screen-left) var(--screen-top),
+    var(--screen-right) var(--screen-top),
+    var(--screen-right) var(--screen-bottom),
+    50% var(--screen-bottom), 50% var(--controls-top),
+    var(--controls-right) var(--controls-top),
+    var(--controls-right) var(--controls-bottom),
+    var(--controls-left) var(--controls-bottom),
+    var(--controls-left) var(--controls-top),
+    50% var(--controls-top), 50% var(--screen-bottom),
+    var(--screen-left) var(--screen-bottom)
+  );
+  clip-path: shape(
+    from calc(var(--screen-left) + 20px) var(--screen-top),
+    hline to calc(var(--screen-right) - 20px),
+    curve to var(--screen-right) calc(var(--screen-top) + 20px) with var(--screen-right) var(--screen-top),
+    vline to calc(var(--screen-bottom) - 20px),
+    curve to calc(var(--screen-right) - 20px) var(--screen-bottom) with var(--screen-right) var(--screen-bottom),
+    hline to calc(var(--screen-left) + 20px),
+    curve to var(--screen-left) calc(var(--screen-bottom) - 20px) with var(--screen-left) var(--screen-bottom),
+    vline to calc(var(--screen-top) + 20px),
+    curve to calc(var(--screen-left) + 20px) var(--screen-top) with var(--screen-left) var(--screen-top),
+    close,
+    move to calc(var(--controls-left) + 5px) var(--controls-top),
+    hline to calc(var(--controls-right) - 5px),
+    curve to var(--controls-right) calc(var(--controls-top) + 5px) with var(--controls-right) var(--controls-top),
+    vline to calc(var(--controls-bottom) - 5px),
+    curve to calc(var(--controls-right) - 5px) var(--controls-bottom) with var(--controls-right) var(--controls-bottom),
+    hline to calc(var(--controls-left) + 5px),
+    curve to var(--controls-left) calc(var(--controls-bottom) - 5px) with var(--controls-left) var(--controls-bottom),
+    vline to calc(var(--controls-top) + 5px),
+    curve to calc(var(--controls-left) + 5px) var(--controls-top) with var(--controls-left) var(--controls-top),
+    close
+  );
 }
 .prototype .text-link {
   display: inline-block;
-  margin-top: .9rem;
+  margin-top: .65rem;
   font-size: .94rem;
 }
 .credits {
@@ -511,4 +563,5 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   .carousel .findings .revision[data-position] { transition: none; }
+  .prototype-label span { animation: none; }
 }
