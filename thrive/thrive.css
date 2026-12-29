@@ -27,7 +27,7 @@ figcaption { font-size: .94rem; line-height: 1.45; color: var(--muted); }
   grid-template-columns: .95fr 1.05fr;
   gap: 3%;
   align-items: center;
-  padding-block: clamp(2.5rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 3vw, 3rem);
 }
 .proposal-copy { max-width: 32rem; }
 .proposal h1 {
@@ -47,43 +47,36 @@ figcaption { font-size: .94rem; line-height: 1.45; color: var(--muted); }
   text-wrap: balance;
 }
 .actions { margin-top: 1.8rem; }
-.phones {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1.13;
-  width: min(100%, 39rem);
+.prototype {
+  width: min(100%, 20rem);
+  width: min(100%, clamp(15rem, calc((100svh - 10rem) * 402 / 874), 20rem));
   justify-self: center;
+  text-align: center;
+  scroll-margin-top: 5rem;
 }
-.phones::before {
-  content: "";
-  position: absolute;
-  inset: 4% 9%;
-  border-radius: 50%;
-  background: #b9d2ff;
-}
-.phone {
-  position: absolute;
-  width: 37%;
+.prototype-screen {
+  position: relative;
+  container-type: inline-size;
   aspect-ratio: 402 / 874;
   overflow: hidden;
-  border: clamp(3px, .4vw, 6px) solid #101115;
-  border-radius: 14% / 6.45%;
-  box-shadow: 0 0 0 1px #808792, 0 0 0 2px #373e48, 0 20px 32px -9px #14285150;
+  border-radius: 9% / 4.14%;
+  box-shadow: 0 18px 42px -16px #14285166;
   background: #17191d;
 }
-.phone::after {
-  content: "";
+.prototype-screen iframe {
+  /* Figma renders the 402px screen at 100% inside a fixed viewport.
+     Scale and clip that viewport so only the phone screen is visible. */
   position: absolute;
-  top: 1.1%;
-  left: 36%;
-  width: 28%;
-  height: 3.2%;
-  background: #07070a;
-  border-radius: 2rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(tan(atan2(100cqw, 402px)));
+  border: 0;
 }
-.phone-home { top: 1%; left: 12%; transform: rotate(-7deg); z-index: 1; }
-.phone-meal { right: 11%; bottom: 0; transform: rotate(7deg); }
-.phone img { width: 100%; height: auto; }
+.prototype .text-link {
+  display: inline-block;
+  margin-top: .9rem;
+  font-size: .94rem;
+}
 .credits {
   margin-block: 0;
   padding-top: 1.65rem;
@@ -218,7 +211,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .symptoms img { max-width: none; width: 118.24%; margin: -169.41% 0 0 -7.06%; }
 
 /* Usability study */
-.testing, .prototype {
+.testing {
   display: grid;
   grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
   gap: clamp(2rem, 7vw, 7rem);
@@ -420,17 +413,6 @@ html:has(dialog[open]) { overflow: hidden; }
   --x: 25; --y: 367; --w: 352; --h: 141;
   --beta: 211; --final: 134; --height: 380;
 }
-.prototype iframe {
-  display: block;
-  border: 0;
-  width: 100%;
-  height: clamp(32rem, 82vh, 52rem);
-  height: clamp(32rem, 82svh, 52rem);
-  border-radius: 1rem;
-  background: #17191d;
-}
-.prototype .text-link { display: inline-block; margin-top: 1rem; }
-
 /* Fade the side previews once the center card reaches its maximum width. */
 @media (min-width: 88rem) {
   .revisions::after {
@@ -458,16 +440,15 @@ html:has(dialog[open]) { overflow: hidden; }
   .carousel .choices button { padding-inline: .35rem; }
 }
 @media (max-width: 48rem) {
-  .proposal-layout, .testing, .prototype { grid-template-columns: 1fr; }
+  .proposal-layout, .testing { grid-template-columns: 1fr; }
   .proposal-layout { gap: 2.4rem; padding-block: 2.6rem 2rem; }
   .proposal h1 { font-size: clamp(4rem, 15vw, 6rem); }
-  .phones { max-width: 26rem; }
+  .prototype { width: min(100%, 19rem); }
   .actions { gap: .9rem 1.1rem; margin-top: 1.25rem; }
   .flow { padding-inline: .9rem; gap: 5%; }
   .flow li + li::before { right: 108%; font-size: 1.2rem; }
   .flow figcaption { font-size: .84rem; }
   .flow strong { font-size: 1rem; }
-  .prototype { gap: 1.4rem; }
   .revisions .chapter { width: min(89%, 35rem); }
   .carousel { row-gap: 1.1rem; }
   .carousel-nav { display: flex; align-items: center; justify-content: center; gap: .8rem; }
