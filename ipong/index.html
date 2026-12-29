@@ -47,11 +47,12 @@
   <div class="project-layout wrap">
     <aside class="project-sidebar">
       <details class="section-index" open>
-        <summary>On this page <span class="section-index-current" aria-hidden="true">Mission &amp; comparison</span></summary>
+        <summary>On this page <span class="section-index-current" aria-hidden="true">Demo video</span></summary>
         <nav aria-label="On this page">
           <p class="section-index-title" aria-hidden="true">On this page</p>
           <ul>
-            <li><a href="#mission" aria-current="location">Mission &amp; comparison</a></li>
+            <li><a href="#demo" aria-current="location">Demo video</a></li>
+            <li><a href="#mission">Mission &amp; comparison</a></li>
             <li><a href="#research">Customer research</a></li>
             <li><a href="#system">System models</a></li>
             <li><a href="#engineering">House of Quality</a></li>
@@ -59,7 +60,6 @@
             <li><a href="#concepts">Concept selection</a></li>
             <li><a href="#prototype">Prototyping</a></li>
             <li><a href="#circuit">Circuit architecture</a></li>
-            <li><a href="#demo">Demo video</a></li>
             <li><a href="#feedback">User feedback</a></li>
             <li><a href="#next">Beta CAD &amp; next steps</a></li>
           </ul>
@@ -68,6 +68,17 @@
     </aside>
 
     <div class="project-content">
+      <section class="section" id="demo">
+        <div class="section-heading"><h2>Works-like demo</h2><p>52 seconds · At-table prototype test</p></div>
+        <video controls playsinline preload="none" poster="/assets/demo-poster.webp" aria-label="iPONG gesture-control and rotating-base demonstration">
+          <source src="/assets/demo.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/demo.vtt" srclang="en" label="English descriptions" default>
+          <a href="/assets/demo.mp4">Open the demonstration</a>
+        </video>
+        <div class="gesture-key"><span><b aria-hidden="true">👍</b>Start / resume</span><span><b aria-hidden="true">✋</b>Pause</span><span><b aria-hidden="true">✌</b>Left</span><span><b aria-hidden="true">✊</b>Center</span><span><b aria-hidden="true">☝</b>Right</span><span><b aria-hidden="true">👎</b>Random aim</span></div>
+        <p class="source-note">Random aim chooses among three positions independently of ball release.</p>
+      </section>
+
       <section class="section" id="mission">
         <div class="section-heading">
           <h2>Before &amp; after</h2>
@@ -416,17 +427,6 @@
             </figure>
           </div>
         </details>
-      </section>
-
-      <section class="section" id="demo">
-        <div class="section-heading"><h2>Works-like demo</h2><p>52 seconds · At-table prototype test</p></div>
-        <video controls playsinline preload="none" poster="/assets/demo-poster.webp" aria-label="iPONG gesture-control and rotating-base demonstration">
-          <source src="/assets/demo.mp4" type="video/mp4">
-          <track kind="captions" src="/assets/demo.vtt" srclang="en" label="English descriptions" default>
-          <a href="/assets/demo.mp4">Open the demonstration</a>
-        </video>
-        <div class="gesture-key"><span><b aria-hidden="true">👍</b>Start / resume</span><span><b aria-hidden="true">✋</b>Pause</span><span><b aria-hidden="true">✌</b>Left</span><span><b aria-hidden="true">✊</b>Center</span><span><b aria-hidden="true">☝</b>Right</span><span><b aria-hidden="true">👎</b>Random aim</span></div>
-        <p class="source-note">Random aim chooses among three positions independently of ball release.</p>
       </section>
 
       <section class="section" id="feedback">
