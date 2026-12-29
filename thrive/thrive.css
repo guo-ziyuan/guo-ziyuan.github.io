@@ -1,7 +1,7 @@
 body { background: var(--surface); }
 [hidden] { display: none !important; }
 .chapter { padding-block: clamp(3rem, 6vw, 5.5rem); }
-.chapter-heading, .actions, .references, .choices {
+.chapter-heading, .references, .choices {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -46,13 +46,19 @@ figcaption { font-size: .94rem; line-height: 1.45; color: var(--muted); }
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.actions { margin-top: 1.8rem; }
+.proposal-link { display: inline-block; margin-top: 1.8rem; }
 .prototype {
   width: min(100%, 20rem);
-  width: min(100%, clamp(15rem, calc((100svh - 10rem) * 402 / 874), 20rem));
+  width: min(100%, clamp(15rem, calc((100svh - 11.25rem) * 402 / 874), 20rem));
   justify-self: center;
   text-align: center;
   scroll-margin-top: 5rem;
+}
+.prototype-label {
+  margin-bottom: .65rem;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 650;
 }
 .prototype-screen {
   position: relative;
@@ -444,7 +450,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .proposal-layout { gap: 2.4rem; padding-block: 2.6rem 2rem; }
   .proposal h1 { font-size: clamp(4rem, 15vw, 6rem); }
   .prototype { width: min(100%, 19rem); }
-  .actions { gap: .9rem 1.1rem; margin-top: 1.25rem; }
+  .proposal-link { margin-top: 1.25rem; }
   .flow { padding-inline: .9rem; gap: 5%; }
   .flow li + li::before { right: 108%; font-size: 1.2rem; }
   .flow figcaption { font-size: .84rem; }
