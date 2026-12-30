@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://guo-ziyuan.github.io/scrm/">
   <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=site-nav">
-  <link rel="stylesheet" href="exporter.css?v=workflow">
+  <link rel="stylesheet" href="exporter.css?v=api-tree">
   <script src="office.js?v=windows" defer></script>
   <script src="reports.js?v=windows" defer></script>
   <script src="exporter.js?v=windows" defer></script>
@@ -101,19 +101,47 @@
           <div class="complete">Fri – Sun complete</div>
         </section>
       </div>
-      <div class="decision">
-        <div>
-          <h3>Why use the API?</h3>
-          <p>Our team couldn’t query WeCom data in SQL. I traced one export in the browser and tested it in Python. For delivery counts that had no export button, I used the campaign details API.</p>
-        </div>
-        <figure class="routes" aria-label="Two data paths from WeCom to the daily report">
-          <strong>WeCom API</strong>
-          <div>
-            <div>Group exports <span>→</span> Match chat IDs <span>→</span> <b>Excel</b></div>
-            <div>Campaign list <span>→</span> Read delivery counts <span>→</span> <b>Word + Excel</b></div>
+      <section class="decision" id="api-choice" aria-labelledby="decision-title">
+        <h3 id="decision-title">Why use the API?</h3>
+        <div class="branch">
+          <div class="question">
+            <h4>Could we query WeCom data with SQL?</h4>
+            <p>Our team had no WeCom tables to query.</p>
           </div>
-        </figure>
-      </div>
+          <div class="alternative">
+            <span class="fork">Yes</span>
+            <div>
+              <h4>Query the warehouse</h4>
+              <p>Read campaign and delivery records from tables.</p>
+            </div>
+          </div>
+          <div class="path">No</div>
+        </div>
+        <div class="branch">
+          <div class="question">
+            <h4>Could Python call the backend directly?</h4>
+            <p>I used the API to export broadcasts and group statistics.</p>
+          </div>
+          <div class="alternative">
+            <span class="fork">No</span>
+            <div>
+              <h4>Automate browser clicks</h4>
+              <p>Pop-ups, slow pages or renamed buttons could interrupt a run.</p>
+            </div>
+          </div>
+          <div class="path">Yes</div>
+        </div>
+        <div class="branch result">
+          <div class="choice">
+            <h4>✓ Call the SCRM API directly</h4>
+            <p>Python reuses the login session and keeps working when buttons move.</p>
+          </div>
+          <div class="outputs">
+            <div>Group exports <span aria-hidden="true">→</span> <b>Excel</b></div>
+            <div>Delivery counts <span aria-hidden="true">→</span> <b>Word + Excel</b></div>
+          </div>
+        </div>
+      </section>
     </section>
     <section class="desktop" id="demo">
       <div class="wrap part">
