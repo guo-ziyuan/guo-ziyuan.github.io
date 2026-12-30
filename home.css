@@ -132,6 +132,28 @@
   mask-image: none;
 }
 
+.exporter-feature { grid-column: 1 / -1; }
+.home-card-exporter {
+  --card-tint: #f9ead9;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+}
+.home-card-exporter .home-card-copy { max-width: 29rem; }
+.home-card-exporter .home-card-media {
+  margin: 1.8rem 8% 0 0;
+  min-height: 0;
+  border-radius: .85rem .85rem 0 0;
+  box-shadow: 0 .6rem 2rem #613e232b;
+}
+.home-card-exporter .home-card-media img {
+  object-position: left top;
+  mask-image: none;
+  border-radius: inherit;
+}
+@media (max-width: 39rem) {
+  .home-card-exporter { grid-template-columns: 1fr; }
+  .home-card-exporter .home-card-media { margin: 0 1.2rem; height: 10rem; }
+}
+
 @media (max-width: 55rem) {
   .home-intro { gap: 2rem; }
   .home-project-grid { grid-template-columns: minmax(0, 1fr); }
