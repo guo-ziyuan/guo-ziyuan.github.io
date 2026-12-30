@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://guo-ziyuan.github.io/scrm/">
   <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=site-nav">
-  <link rel="stylesheet" href="exporter.css?v=windows">
+  <link rel="stylesheet" href="exporter.css?v=workflow">
   <script src="office.js?v=windows" defer></script>
   <script src="reports.js?v=windows" defer></script>
   <script src="exporter.js?v=windows" defer></script>
@@ -47,25 +47,58 @@
     <section class="wrap part" id="workflow">
       <p class="eyebrow">Part 01 / The workflow</p>
       <h2>One Monday run covers three days</h2>
-      <p>We used to repeat the entire workflow for Friday, Saturday and Sunday. The app checks all three dates in one scheduled run.</p>
       <div class="comparison">
-        <section>
-          <h3>Before <small>Manual</small></h3>
-          <div class="calendar"><b>Fri 17</b><b>Sat 18</b><b>Sun 19</b></div>
-          <ol>
-            <li><b>Collect files</b>Filter out tests and overseas campaigns. Download, unzip, merge and file exports by date.</li>
-            <li><b>Copy counts</b>Open each message and Moments post. Add up delivered customers and write the totals in Word.</li>
-            <li><b>Update two sheets</b>Look up group sizes by chat ID. Sum reach by channel, then by store tier and coupon.</li>
+        <section class="manual">
+          <h3>Before<small>3 manual runs</small></h3>
+          <ol aria-label="Manual workflow">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 13h24M10 3v6m12-6v6M10 18h3m5 0h3m-11 5h3"/></svg>
+              Select a day
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v15m-6-6 6 6 6-6M5 18H3v7a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3v-7h-2M22 23h2"/></svg>
+              Download &amp; unzip
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="10" width="16" height="19" rx="2"/><path d="M7 22H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1m-5 10h8m-8 5h5"/></svg>
+              Copy delivery counts
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="m20 20 9 9M8 17v-3m5 3V8m5 9v-6"/></svg>
+              Look up group sizes
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 10V4H4v24h10M9 10h8M9 15h5M17 27l1-5 9-9 3 3-9 9-4 2Z"/></svg>
+              Fill in reports
+            </li>
           </ol>
+          <div class="repeat">Repeat for Fri, Sat &amp; Sun</div>
         </section>
-        <section>
-          <h3>After <small>Windows app</small></h3>
-          <div class="calendar"><b>Mon 20 · 09:40</b><span>→</span><b>Fri – Sun</b></div>
-          <ol>
-            <li><b>Catch up automatically</b>Windows starts the app. It checks each date and skips completed tasks.</li>
-            <li><b>Retrieve files and counts</b>Python downloads the filtered exports and reads delivery counts from each campaign’s details.</li>
-            <li><b>Build and share reports</b>The app updates Word and Excel by date. Optional Feishu sync appends new dates only.</li>
+        <section class="automatic">
+          <h3>After<small>1 scheduled run</small></h3>
+          <ol aria-label="Automated workflow">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 8v9l6 3"/></svg>
+              Mon · 09:40
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 22a7 7 0 1 1-.4-14A9 9 0 0 1 25 12a5 5 0 0 1 0 10h-2M16 15v14m-5-5 5 5 5-5"/></svg>
+              Fetch exports
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>
+              Read counts via API
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 11l5-5a6 6 0 0 1 9 9l-5 5M19 21l-5 5a6 6 0 0 1-9-9l5-5M11 21l10-10"/></svg>
+              Join by chat ID
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 3H6v26h20V10l-7-7v7h7M11 19l4 4 7-8"/></svg>
+              Write Excel &amp; Word
+            </li>
           </ol>
+          <div class="complete">Fri – Sun complete</div>
         </section>
       </div>
       <div class="decision">

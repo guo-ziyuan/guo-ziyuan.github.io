@@ -23,19 +23,81 @@ h1 { font-size:clamp(3rem,5.4vw,5rem); letter-spacing:-.062em; line-height:1; ma
 .impact span { background:#d4ad88; height:.85rem; border-radius:2px; }
 .impact div:last-child span { width:20%; background:var(--green); }
 .part h2 { margin:.8rem 0 1rem; font-size:clamp(2rem,3.6vw,3.2rem); }
-.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:2rem 0; }
-.comparison section { padding:clamp(1.2rem,2.6vw,2.2rem); border-radius:1rem; background:#f5f2ef; --tone:#895135; }
-.comparison section + section { background:#e6f3ed; --tone:var(--pine); }
-.comparison h3 { display:flex; align-items:center; justify-content:space-between; color:var(--tone); }
-.comparison small { font-size:.9rem; font-weight:500; letter-spacing:0; }
-.calendar { display:flex; gap:.6rem; align-items:center; margin:1.15rem 0 1.5rem; color:var(--tone); }
-.calendar b { flex:1; padding:.5rem 0; background:#ffffffd6; border-radius:.35rem; text-align:center; font-size:.92rem; }
-.comparison ol { list-style:none; padding:0; margin:0; }
-.comparison li { position:relative; padding-left:1.55rem; font-size:.96rem; color:#394757; }
-.comparison li:not(:last-child) { padding-bottom:1.25rem; }
-.comparison li::before { content:""; position:absolute; top:.47rem; left:0; background:var(--tone); width:.65rem; height:.65rem; border-radius:50%; }
-.comparison li:not(:last-child)::after { content:""; position:absolute; top:1rem; bottom:-.5rem; left:.28rem; width:1px; background:var(--tone); opacity:.45; }
-.comparison li b { display:block; font-size:1rem; color:var(--ink); }
+.comparison { display:grid; gap:1rem; margin:2rem 0; }
+.comparison section {
+  display:grid;
+  grid-template-columns:clamp(9rem,14vw,12rem) 1fr;
+  align-items:center;
+  border-radius:1rem;
+  padding:1.6rem 1rem 1.1rem;
+  background:var(--lane);
+  color:var(--tone);
+}
+.manual { --tone:#874429; --lane:#faf0e7; --line-color:#bf8466; }
+.automatic { --tone:var(--pine); --lane:#e6f3ed; --line-color:#549e84; }
+.comparison h3 { grid-row:span 2; text-align:center; font-size:1.5rem; }
+.comparison small { display:block; margin-top:.45rem; font-size:.9rem; font-weight:500; letter-spacing:0; }
+.comparison ol {
+  --icon:3.6rem;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+.comparison li {
+  position:relative;
+  padding-inline:.3rem;
+  text-align:center;
+  font-size:clamp(.88rem,1.1vw,1rem);
+  line-height:1.3;
+  font-weight:600;
+  text-wrap:balance;
+}
+.comparison svg {
+  display:block;
+  width:var(--icon);
+  height:var(--icon);
+  padding:.85rem;
+  margin:0 auto .7rem;
+  background:white;
+  border-radius:50%;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+.automatic svg { color:white; background:var(--pine); }
+.comparison li:not(:last-child)::before, .comparison li:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  top:calc(var(--icon) / 2);
+  left:100%;
+  background:var(--line-color);
+}
+.comparison li:not(:last-child)::before {
+  width:calc(100% - var(--icon) - 1.4rem);
+  height:2px;
+  transform:translate(-50%,-50%);
+}
+.comparison li:not(:last-child)::after {
+  width:.55rem;
+  height:.55rem;
+  margin-left:calc(50% - var(--icon) / 2 - .7rem);
+  transform:translate(-70%,-50%) rotate(45deg);
+  background:none;
+  border-top:2px solid var(--line-color);
+  border-right:2px solid var(--line-color);
+}
+.repeat, .complete { position:relative; text-align:center; font-size:.85rem; font-weight:600; margin-top:1rem; }
+.repeat { margin-inline:10%; }
+.repeat::before, .repeat::after { content:""; position:absolute; bottom:50%; height:1.25rem; width:calc(50% - 5.7rem); border-bottom:2px dashed var(--line-color); }
+.repeat::before { left:0; border-left:2px dashed var(--line-color); border-bottom-left-radius:.7rem; }
+.repeat::after { right:0; border-right:2px dashed var(--line-color); border-bottom-right-radius:.7rem; }
+.manual ol::after { content:""; grid-column:1; justify-self:center; width:.6rem; height:.4rem; margin-bottom:-.4rem; background:var(--line-color); clip-path:polygon(50% 0,100% 100%,0 100%); transform:translate(1px,.1rem); }
+.complete { color:var(--green); }
+.complete::before { content:"✓ "; }
 .decision { grid-template-columns:1fr 1.55fr; border-top:1px solid var(--line); padding-top:2rem; }
 .decision p { margin-top:.65rem; }
 .routes { display:grid; grid-template-columns:auto 1fr; align-items:center; font-size:.9rem; color:var(--pine); }
@@ -155,7 +217,20 @@ output { font:bold 1.45rem var(--mono); }
   .routes > div::before { inset:0 25% auto; height:1rem; width:auto; border-width:0 1px; }
   .routes > div > div { flex-direction:column; padding:.7rem .25rem; }
   .routes span { transform:rotate(90deg); }
-  .comparison { grid-template-columns:1fr; gap:.8rem; }
+  .comparison { grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem; }
+  .comparison section { grid-template-columns:1fr; grid-template-rows:auto 1fr auto; padding:1rem .25rem; }
+  .comparison h3 { grid-row:auto; font-size:1.2rem; }
+  .comparison small { font-size:.8rem; }
+  .comparison ol { --icon:2.65rem; grid-template-columns:1fr; margin-top:1.2rem; }
+  .comparison svg { padding:.58rem; margin-bottom:.4rem; }
+  .comparison li { height:7.5rem; font-size:.84rem; }
+  .comparison li:last-child { height:5.5rem; }
+  .comparison li:not(:last-child)::before { top:auto; bottom:.6rem; left:50%; width:2px; height:1.25rem; transform:translateX(-50%); }
+  .comparison li:not(:last-child)::after { top:auto; bottom:.6rem; left:50%; margin:0; transform:translateX(-50%) rotate(135deg); }
+  .manual ol::after, .repeat::before, .repeat::after { display:none; }
+  .repeat::before { content:"↻"; display:inline; position:static; width:auto; height:auto; border:0; font-size:1rem; }
+  .complete::before { font-size:1rem; }
+  .repeat, .complete { margin:0; font-size:.78rem; line-height:1.3; min-height:4.4em; display:grid; align-content:start; text-wrap:balance; }
   .workspace { padding:10px; font-size:13px; }
   .desktop .part { width:calc(100% - 24px); }
   .dates { grid-template-columns:1fr 1fr; gap:5px; }
