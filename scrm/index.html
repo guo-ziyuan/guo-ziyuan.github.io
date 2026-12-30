@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SCRM Daily Exporter | Ziyuan Guo</title>
-  <meta name="description" content="Try the Windows workflow I built for Cotti Coffee to automate WeCom campaign exports, calculate reach by store tier and sync daily reports.">
+  <meta name="description" content="How I automated Cotti Coffee’s WeCom reporting. Run the English Windows demo and explore the Excel and Word reports.">
   <meta property="og:image" content="https://guo-ziyuan.github.io/scrm/preview.png">
   <link rel="canonical" href="https://guo-ziyuan.github.io/scrm/">
   <link rel="icon" href="/assets/favicon.svg?v=orange" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=site-nav">
-  <link rel="stylesheet" href="exporter.css">
-  <script src="exporter.js" defer></script>
+  <link rel="stylesheet" href="exporter.css?v=windows">
+  <script src="office.js?v=windows" defer></script>
+  <script src="reports.js?v=windows" defer></script>
+  <script src="exporter.js?v=windows" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,100 +28,119 @@
   </header>
   <main id="main">
     <section class="intro">
-      <div class="wrap stage">
-        <div class="pitch">
+      <div class="wrap pitch">
+        <div>
           <p class="eyebrow">Cotti Coffee / Data automation</p>
-          <h1>SCRM Daily <br>Exporter</h1>
-          <p>Every morning, our team opened WeCom campaigns one by one to copy delivery counts. I built a Windows app that pulls the data through APIs and reports reach by channel and store tier.</p>
-          <figure class="impact">
-            <figcaption><strong>80%</strong> less time on manual reporting <small>(est.)</small></figcaption>
-            <div>Before <span></span></div>
-            <div>After <span></span></div>
-          </figure>
-          <a class="text-link" href="https://github.com/guo-ziyuan/ScrmDailyExporterApp">View source on GitHub ↗</a>
+          <h1>SCRM Daily Exporter</h1>
+          <p>I built a Windows app that turns WeCom campaign data into daily reach reports for our operations team.</p>
+          <div class="links">
+            <a class="button primary" href="#demo">Try the Windows demo ↓</a>
+            <a class="text-link" href="https://github.com/guo-ziyuan/ScrmDailyExporterApp">Source on GitHub ↗</a>
+          </div>
         </div>
-        <div class="demo" id="demo">
-          <div class="demo-caption"><h2>Try the app</h2><span>English simulation · Sample data</span></div>
-          <div class="window">
+        <figure class="impact">
+          <figcaption><strong>80%</strong> less manual reporting time <small>(estimated)</small></figcaption>
+          <div>Before <span></span></div><div>After <span></span></div>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap part" id="workflow">
+      <p class="eyebrow">Part 01 / The workflow</p>
+      <h2>One Monday run covers three days</h2>
+      <p>We used to repeat the entire workflow for Friday, Saturday and Sunday. The app checks all three dates in one scheduled run.</p>
+      <div class="comparison">
+        <section>
+          <h3>Before <small>Manual</small></h3>
+          <div class="calendar"><b>Fri 17</b><b>Sat 18</b><b>Sun 19</b></div>
+          <ol>
+            <li><b>Collect files</b>Filter out tests and overseas campaigns. Download, unzip, merge and file exports by date.</li>
+            <li><b>Copy counts</b>Open each message and Moments post. Add up delivered customers and write the totals in Word.</li>
+            <li><b>Update two sheets</b>Look up group sizes by chat ID. Sum reach by channel, then by store tier and coupon.</li>
+          </ol>
+        </section>
+        <section>
+          <h3>After <small>Windows app</small></h3>
+          <div class="calendar"><b>Mon 20 · 09:40</b><span>→</span><b>Fri – Sun</b></div>
+          <ol>
+            <li><b>Catch up automatically</b>Windows starts the app. It checks each date and skips completed tasks.</li>
+            <li><b>Retrieve files and counts</b>Python downloads the filtered exports and reads delivery counts from each campaign’s details.</li>
+            <li><b>Build and share reports</b>The app updates Word and Excel by date. Optional Feishu sync appends new dates only.</li>
+          </ol>
+        </section>
+      </div>
+      <div class="decision">
+        <div>
+          <h3>Why use the API?</h3>
+          <p>Our team couldn’t query WeCom data in SQL. I traced one export in the browser and tested it in Python. For delivery counts that had no export button, I used the campaign details API.</p>
+        </div>
+        <figure class="routes" aria-label="Two data paths from WeCom to the daily report">
+          <strong>WeCom API</strong>
+          <div>
+            <div>Group exports <span>→</span> Match chat IDs <span>→</span> <b>Excel</b></div>
+            <div>Campaign list <span>→</span> Read delivery counts <span>→</span> <b>Word + Excel</b></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="desktop" id="demo">
+      <div class="wrap part">
+        <p class="eyebrow">Part 02 / Interactive demo</p>
+        <h2>Run Monday’s export</h2>
+        <p>Click <b>Run now</b> to process the weekend. Open <b>Exports</b> to inspect the files. Run again to see what gets skipped.</p>
+        <div class="sandbox">
+          <div class="line">
+            <span>English simulation · Sample data · Mon, July 20, 2026</span>
+            <div class="links"><button id="expire">Expire session</button><button id="reset">Reset demo</button></div>
+          </div>
+          <button id="reopen" hidden>Open SCRM Daily Exporter</button>
+          <div class="window" id="app">
             <div class="titlebar">
-              <b><i class="app-mark" aria-hidden="true">↓</i>SCRM Daily Exporter</b>
-              <span>Daily at 09:40</span>
+              <span>SCRM Daily Exporter</span>
+              <button id="min" aria-label="Minimize">─</button><button id="max" aria-label="Maximize">□</button><button id="exit" aria-label="Close window">×</button>
             </div>
-            <div class="tools">
-              <label>Scenario
-                <select id="scenario">
-                  <option value="daily">Daily export</option>
-                  <option value="missed">Catch up 3 days</option>
-                  <option value="expired">Session expires</option>
-                </select>
-              </label>
-              <label class="switch"><input id="sync" type="checkbox" role="switch">Feishu sync</label>
-              <button id="run" class="action">▶ Run now</button>
-            </div>
-            <div class="checklist">
-              <div class="line">
-                <h3 id="date">July 16</h3>
-                <span id="progress" role="status">Ready</span>
+            <div class="workspace">
+              <div class="line"><h3>Live run status</h3><span id="state" role="status"></span></div>
+              <div id="message" aria-live="polite"></div>
+              <div class="paths"><span id="path"></span><button id="choose">Choose export folder</button></div>
+              <div>Runtime folder: C:\Users\Demo\AppData\Local\ScrmDailyExporter</div>
+              <div class="tools">
+                <button id="login">QR login / Refresh</button>
+                <button id="run">Run now</button>
+                <button id="exports">Exports</button>
+                <button id="logs">Open logs</button>
+                <button id="config">Feishu settings</button>
+                <button id="install">Reinstall schedule</button>
+                <button id="uninstall">Remove schedule</button>
               </div>
-              <progress id="meter" aria-label="Tasks completed" value="0" max="6"></progress>
-              <ol id="tasks">
-                <li>Export undelivered broadcasts</li>
-                <li>Fetch group membership</li>
-                <li>Count direct messages &amp; Moments</li>
-                <li>Export group messages</li>
-                <li>Build reach summary</li>
-                <li>Calculate reach by store tier</li>
-                <li>Sync to Feishu Sheets</li>
-              </ol>
-            </div>
-            <div class="log"><span id="latest">Ready to export yesterday’s campaigns.</span>
-              <button id="logs">View log</button>
-            </div>
-            <div class="tray">
-              <button id="reset">↺ Reset</button>
-              <button class="report-link">View sample report →</button>
+              <div class="dates">
+                <label for="start">Start date</label><input id="start" placeholder="YYYY-MM-DD" maxlength="10">
+                <button id="from">Export from date</button><span>YYYY-MM-DD. Completed tasks are skipped.</span>
+                <label for="global">Auto catch-up from</label><input id="global" maxlength="10">
+                <button id="save">Save start date</button><span>Today or later is allowed. Clear for the last 7 days.</span>
+              </div>
+              <fieldset><legend>7 export tasks</legend><div id="tasks"></div></fieldset>
+              <fieldset class="recent"><legend>Recent log</legend><pre id="log" tabindex="0"></pre></fieldset>
             </div>
           </div>
-          <noscript>Enable JavaScript to run the simulation.</noscript>
+          <noscript>Enable JavaScript to run the demo and view sample reports.</noscript>
         </div>
       </div>
     </section>
-
-    <section class="wrap flow" aria-labelledby="workflow">
-      <div>
-        <p class="eyebrow">The morning routine</p>
-        <h2 id="workflow">Eight spreadsheets, one daily report</h2>
-        <p>On July 16, seven campaign exports shared one group directory. My Python app matches deliveries to group sizes by chat ID, then adds direct message and Moments totals from Word.</p>
-      </div>
-      <figure class="pipeline">
-        <div class="sources">
-          <div><i class="file">X</i><span>6 broadcast files<br>1 group message file</span></div>
-          <div><i class="file">X</i>1 group directory</div>
-          <div><i class="file word">W</i>Message &amp; Moments totals</div>
-        </div>
-        <span aria-hidden="true" class="arrow">→</span>
-        <div class="book">
-          <div><i class="file">X</i>Daily reach.xlsx</div>
-          <div class="sheets">Reach summary<br>Store tiers<br>Notes</div>
-          <button class="report-link">Explore report →</button>
-        </div>
-      </figure>
-    </section>
-
-    <section class="method" aria-labelledby="reach">
-      <div class="wrap flow">
+    <section class="wrap part" id="reports">
+      <p class="eyebrow">Part 03 / The reports</p>
+      <h2>Two files, one week of reach</h2>
+      <p>This completed sample covers July 13–19. Excel tracks reach by channel and store tier. Word keeps the campaign counts behind each day’s totals.</p>
+      <div id="viewer"></div>
+      <div class="method">
         <div>
-          <p class="eyebrow">Inside the calculation</p>
-          <h2 id="reach">What counts as group reach?</h2>
-          <p>Each delivered campaign adds the group’s full membership. Deliver twice to the same group and those members count twice.</p>
-          <p>Change a delivery status to see the total update.</p>
+          <h3>How group reach adds up</h3>
+          <p>Each delivered message adds the group’s full membership. Try delivering a second offer to Group A.</p>
         </div>
         <div class="example">
-          <div class="line"><h3>Sample deliveries</h3><span>July 16</span></div>
           <div id="deliveries">
-            <label><input type="checkbox" value="240" checked><span>Morning offer<small>Group A · 240 members</small></span></label>
-            <label><input type="checkbox" value="160" checked><span>Lunch offer<small>Group B · 160 members</small></span></label>
-            <label><input type="checkbox" value="240"><span>Evening offer<small>Group A · 240 members</small></span></label>
+            <label><input type="checkbox" value="240" checked> Morning · Group A <b></b></label>
+            <label><input type="checkbox" value="160" checked> Lunch · Group B <b></b></label>
+            <label><input type="checkbox" value="240"> Evening · Group A <b></b></label>
           </div>
           <div class="exposures" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="line total">Group exposures <output id="total">400</output></div>
@@ -127,23 +148,10 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">
-    <a class="project-brand" href="/#projects">← All projects</a>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  <footer class="wrap"><a class="project-brand" href="/#projects">← All projects</a><a href="#top">Back to top ↑</a></footer>
   <dialog id="panel" aria-labelledby="panel-title">
-    <div class="line"><h2 id="panel-title">Daily reach</h2><button id="close" aria-label="Close">×</button></div>
-    <div id="history" hidden></div>
-    <div id="report" hidden>
-      <p id="range"></p>
-      <div class="views">
-        <button aria-pressed="true" id="channels">By channel</button>
-        <button aria-pressed="false" id="tiers">By store tier</button>
-      </div>
-      <div id="chart"></div>
-      <p id="note"></p>
-      <button class="action" id="download">Download sample CSV ↓</button>
-    </div>
+    <div class="titlebar"><span id="panel-title"></span><button id="close" aria-label="Close">×</button></div>
+    <div id="content"></div>
   </dialog>
 </body>
 </html>
